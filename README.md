@@ -140,8 +140,8 @@ python tools/build_data.py ../eeg-bci ../qpcr-pipeline
 sh wasm/build.sh
 ```
 
-**Publishing.** After editing anything in `css/`, `js/` or `data/`, or replacing the resume, run `python tools/stamp.py`. It tags each
-script and style link with a fingerprint, so visitors never get an old file from their browser's saved copy.
+**Publishing.** After editing anything in `css/`, `js/`, `data/` or `images/`, or replacing the resume, run `python tools/stamp.py`. It tags each
+script, style and picture link with a fingerprint, so visitors never get an old file from their browser's saved copy.
 GitHub Pages serves the `main` branch as it is, so a push updates the live site.
 
 ## Tests
