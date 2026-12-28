@@ -8,7 +8,7 @@
     attribute vec4 a, b;             // where this point sits in the old and new shape, and how bright
     attribute float seed;
     uniform float mixed, time, zoom, sharp, narrow;
-    uniform vec2 turn, middle, pointer;
+    uniform vec2 turn, middle;
     uniform vec3 colorA, colorB;
     varying vec4 color;
     void main() {
@@ -23,18 +23,14 @@
       p = vec3(p.x, p.y * cx - p.z * sx, p.y * sx + p.z * cx);
       float lens = 1. / (1.0 - p.z * .28);
       vec2 at = p.xy * lens * zoom;
-      // The pointer pushes points away and lights them up.
-      vec2 away = at - pointer;
-      float touch = exp(-dot(away, away) * 26.);
-      at += away * touch * .55;
       gl_Position = vec4(at.x * narrow + middle.x, at.y + middle.y, 0., 1.);
       // Signals: bright waves that travel through the shape.
       float wave = pow(.5 + .5 * sin(s.x * 3.2 + s.y * 2.1 + s.z * 2.6 - time * 1.9), 40.)
                  + pow(.5 + .5 * sin(s.z * 3.7 - s.y * 3.3 + s.x * 1.4 - time * 1.3 + 2.), 50.);
       float near = smoothstep(-1., 1., p.z);
-      float light = s.w * (.16 + .62 * near) + wave * (.2 + .4 * near) + touch * .7 + loose * .25;
-      color = vec4(mix(colorA, colorB, clamp(.5 + s.y * .62 + s.x * .3, 0., 1.)) + wave * .25 + touch * .15, light);
-      gl_PointSize = sharp * lens * (1.15 + seed * .9 + wave * 1.1 + touch * 1.4);
+      float light = s.w * (.16 + .62 * near) + wave * (.2 + .4 * near) + loose * .25;
+      color = vec4(mix(colorA, colorB, clamp(.5 + s.y * .62 + s.x * .3, 0., 1.)) + wave * .25, light);
+      gl_PointSize = sharp * lens * (1.15 + seed * .9 + wave * 1.1);
     }`;
   const FRAGMENT = `
     precision mediump float;
@@ -56,7 +52,7 @@
     const count = Math.round(+canvas.dataset.points * (small ? .55 : 1));
     const clouds = names.map(name => cloud(name, count)), colors = canvas.dataset.colors.split(' ').map(rgb);
     const rest = +(canvas.dataset.turn || 0), sway = +(canvas.dataset.sway || .55), tilt = +(canvas.dataset.tilt || .12);
-    let shape = 0, flow = 1, held = 0, dragX = 0, dragY = 0, grab = null, pointer = [9, 9];
+    let shape = 0, flow = 1, held = 0, dragX = 0, dragY = 0, grab = null;
 
     const say = canvas.dataset.says && document.getElementById(canvas.dataset.says);
     function next() {
@@ -66,18 +62,12 @@
     }
 
     // Drag to turn, tap to move to the next shape.
-    const place = e => {
-      const box = canvas.getBoundingClientRect(), [mx, my] = middle(box.width, box.height);
-      return [((e.clientX - box.left) / box.width * 2 - 1 - mx) * box.width / box.height, 1 - (e.clientY - box.top) / box.height * 2 - my];
-    };
     canvas.addEventListener('pointermove', e => {
-      if (e.pointerType === 'mouse') pointer = place(e);
       if (!grab) return;
       dragX += (e.clientX - grab.x) * .008; dragY = Math.max(-1, Math.min(1, dragY + (e.clientY - grab.y) * .005));
       grab = { x: e.clientX, y: e.clientY, far: grab.far + Math.abs(e.movementX) + Math.abs(e.movementY) };
       if (reducedMotion) redraw();
     });
-    canvas.addEventListener('pointerleave', () => { pointer = [9, 9]; });
     if (!canvas.closest('a')) {
       canvas.addEventListener('pointerdown', e => { grab = { x: e.clientX, y: e.clientY, far: 0 }; canvas.setPointerCapture(e.pointerId); });
       canvas.addEventListener('pointerup', () => { if (grab && grab.far < 6) { next(); if (reducedMotion) { flow = 1; redraw(); } } grab = null; });
@@ -121,7 +111,7 @@
     }
     gl.linkProgram(program); gl.useProgram(program);
     const at = name => gl.getUniformLocation(program, name);
-    const spots = Object.fromEntries(['mixed', 'time', 'zoom', 'sharp', 'narrow', 'turn', 'middle', 'pointer', 'colorA', 'colorB'].map(n => [n, at(n)]));
+    const spots = Object.fromEntries(['mixed', 'time', 'zoom', 'sharp', 'narrow', 'turn', 'middle', 'colorA', 'colorB'].map(n => [n, at(n)]));
     const upload = data => {
       const buffer = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
@@ -148,7 +138,7 @@
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform1f(spots.mixed, flow); gl.uniform1f(spots.time, time + 4); gl.uniform1f(spots.zoom, zoom);
       gl.uniform1f(spots.sharp, sharp * Math.max(1.15, h * zoom / 330)); gl.uniform1f(spots.narrow, h / w);
-      gl.uniform2fv(spots.turn, turn); gl.uniform2fv(spots.middle, middle(w, h)); gl.uniform2fv(spots.pointer, pointer);
+      gl.uniform2fv(spots.turn, turn); gl.uniform2fv(spots.middle, middle(w, h));
       gl.drawArrays(gl.POINTS, 0, count);
     }, { ctx: gl });
   }

@@ -26,16 +26,6 @@
     });
   }
 
-  // Project cards lean toward the pointer.
-  if (!Site.reducedMotion) document.querySelectorAll('.card').forEach(card => {
-    card.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
-      const box = card.getBoundingClientRect(), x = (e.clientX - box.left) / box.width - .5, y = (e.clientY - box.top) / box.height - .5;
-      card.style.transform = `perspective(900px) rotateX(${-y * 7}deg) rotateY(${x * 7}deg) scale(1.015)`;
-    });
-    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-  });
-
   if ($('copy-email')) $('copy-email').addEventListener('click', async e => {
     try {
       await navigator.clipboard.writeText($('email').textContent);
