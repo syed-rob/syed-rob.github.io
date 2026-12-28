@@ -1,7 +1,8 @@
-"""Tag every script and style link with a fingerprint of the file, like style.css?v=1a2b3c4d.
+"""Tag every script, style and resume link with a fingerprint of the file, like style.css?v=1a2b3c4d.
 
 Browsers keep files for a while. When a file changes, its tag changes too, so
-visitors get the new one right away. Run this after editing anything in css/, js/ or data/:
+visitors get the new one right away. Run this after editing anything in css/, js/ or data/,
+or replacing the resume:
 
     python tools/stamp.py
 """
@@ -10,7 +11,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LINK = re.compile(r'((?:src|href)=")((?:\.\./)?(?:css|js|data|vendor)/[^"?]+)(?:\?v=\w+)?(")')
+LINK = re.compile(r'((?:src|href)=")((?:\.\./)?(?:(?:css|js|data|vendor)/[^"?]+|Syed-Rob-Resume\.pdf))(?:\?v=\w+)?(")')
 
 
 def stamp(page):
