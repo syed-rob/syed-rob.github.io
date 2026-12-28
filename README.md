@@ -186,6 +186,12 @@ AI writes code quickly. Knowing what to ask for, what to reject and how to prove
 - **qPCR:** the plate is made up. There is no lab data in this repository.
 - **Drawings:** the 3D brain, hand, DNA and robotic finger are illustrations or simplified models, not scans or measurements.
 
+## Credits
+
+- **Syed Rob:** direction, prompts, review and the projects behind the demos
+- **Claude Code:** collaborator on the code and tests
+- **Open source:** [sql.js](https://github.com/sql-js/sql.js), [Pyodide](https://pyodide.org) and [pandas](https://pandas.pydata.org)
+
 ## Contact
 
 [LinkedIn](https://www.linkedin.com/in/syed-rob/) · [Resume](https://syed-rob.github.io/Syed-Rob-Resume.pdf) · [More projects](https://github.com/syed-rob)
