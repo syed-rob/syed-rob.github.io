@@ -58,7 +58,7 @@ I directed and reviewed the build with [Claude Code](#how-i-built-it-with-claude
 |---|---|
 | [Home](https://syed-rob.github.io) | A 3D brain that turns into a hand, then about me, projects, research, a map of skills, courses, clubs and contact |
 | [EEG decoder](https://syed-rob.github.io/projects/eeg-decoder.html) | Guessing left or right hand from two seconds of brainwaves, step by step, plus the results, database, API, AI agent and app |
-| [EEG and ECG board](https://syed-rob.github.io/projects/eeg-board.html) | Low-cost hardware that reads body signals, from skin to classifier |
+| [EEG and ECG board](https://syed-rob.github.io/projects/eeg-board.html) | A low-cost design for reading body signals, coded and simulated while the hardware is built |
 | [qPCR pipeline](https://syed-rob.github.io/projects/qpcr-pipeline.html) | Turning raw lab spreadsheets into results you can trust, and the six checks behind that |
 | [Prosthetic hand](https://syed-rob.github.io/projects/prosthetic-hand.html) | Motor control for an affordable hand, with a finger you can tune |
 | [This website](https://syed-rob.github.io/projects/this-site.html) | How the site was directed, built and tested |

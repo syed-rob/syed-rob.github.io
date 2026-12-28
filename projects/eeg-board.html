@@ -46,7 +46,7 @@
       
     </div>
     <p class="small cover-note"><span id="cover-says" data-calm="Eyes open." data-alpha="Eyes closed: the 10 Hz ridge rises.">Eyes open.</span> A drawing, not a recording. Tap to switch.</p>
-    <dl class="sheet"><div><dt>When</dt><dd>August 2026 to present</dd></div><div><dt>Signals</dt><dd>EEG (brain) and ECG (heart)</dd></div><div><dt>Result</dt><dd>Tells open eyes from closed eyes with over 80% accuracy</dd></div><div><dt>Built with</dt><dd>C/C++, Python, scikit-learn, Arduino, ESP32</dd></div></dl>
+    <dl class="sheet"><div><dt>When</dt><dd>August 2026 to present</dd></div><div><dt>Signals</dt><dd>EEG (brain) and ECG (heart)</dd></div><div><dt>Status</dt><dd>Code and simulations work, hardware is being built</dd></div><div><dt>Built with</dt><dd>C/C++, Python, scikit-learn, Arduino, ESP32</dd></div></dl>
   </div>
 </section>
 <nav class="toc" aria-label="On this page"><div class="wrap"><a href="#chain">Signal chain</a><a href="#firmware">Firmware</a><a href="#spectrum-lab">Try the filter</a><a href="#classifier">Classifier</a></div></nav>
@@ -61,8 +61,8 @@
 
 <section class="part" id="firmware">
   <div class="wrap">
-    <div class="columns"><div><h2>Sampling on time</h2><p>The boards read the voltage at a steady pace and stream every value over serial to Python. If the pace wobbles, every frequency measured later is wrong.</p></div>
-    <div><h2>Trusting the numbers</h2><p>I checked the signal against an oscilloscope and a sound card. Two instruments that disagree with the board point to a bug before the data does.</p></div></div>
+    <div class="columns"><div><h2>Sampling on time</h2><p>The firmware is written to read the voltage at a steady pace and stream every value over serial to Python. If the pace wobbles, every frequency measured later is wrong.</p></div>
+    <div><h2>Trusting the numbers</h2><p>So far, everything runs on simulated signals. When the hardware is built, I'll check it against an oscilloscope and a sound card before trusting a recording.</p></div></div>
   </div>
 </section>
 
@@ -87,7 +87,7 @@
 
 <section class="part" id="classifier">
   <div class="wrap">
-    <div class="intro"><h2>Eyes open or closed?</h2><p>Python turns each stretch of signal into frequencies in real time. A scikit-learn classifier uses them to tell open eyes from closed ones, and gets it right over 80% of the time.</p></div>
+    <div class="intro"><h2>Eyes open or closed?</h2><p>Python turns each stretch of signal into frequencies in real time. A scikit-learn classifier uses them to tell open eyes from closed ones. It has been tested on simulated signals so far.</p></div>
   </div>
 </section>
 
