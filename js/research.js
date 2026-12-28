@@ -1,55 +1,31 @@
-// Two drawings for the research section: a mouse with tracked joints, and a turning 3D part.
+// Two drawings for the research section: tracked joints, and a turning 3D part.
 (() => {
   const { $, animate, reducedMotion } = Site;
 
-  // A walking mouse with its joints marked, the way pose estimation marks them.
-  const body = new Path2D('M-92 22C-98-40-40-68 5-57C40-49 60-36 84-30C112-26 134 2 146 17C150 25 138 31 126 31C104 36 86 38 66 41C30 55-30 58-62 51C-82 46-92 36-92 22Z');
+  // A walking figure with its joints marked, the way pose estimation marks them.
   animate($('art-pose'), (ctx, w, h, time) => {
-    const t = reducedMotion ? .35 : time * .9, u = Math.min(h / 300, w / 400), stride = 24, ground = 84;
-    ctx.save();
-    ctx.translate(w / 2 + 26 * u, h * .5); ctx.scale(u, u);
-    // Each paw stays put on the ground, then swings forward.
-    const paw = (x, phase) => {
-      const p = (phase % 1 + 1) % 1, q = (p - .6) / .4;
-      return p < .6 ? [x + stride * (1 - p / .3), ground] : [x - stride + 2 * stride * q, ground - 15 * Math.sin(Math.PI * q)];
-    };
-    // Where a joint sits between two points, given both bone lengths and which way it bends.
-    const joint = (a, b, one, two, way) => {
-      const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.min(Math.hypot(dx, dy), one + two - .1);
-      const along = (one * one - two * two + d * d) / (2 * d), off = way * Math.sqrt(Math.max(0, one * one - along * along));
-      return [a[0] + (dx * along - dy * off) / d, a[1] + (dy * along + dx * off) / d];
-    };
-    const hind = phase => { const hip = [-50, 20], toe = paw(-34, phase), heel = [toe[0] - 20, toe[1] - 9]; return [hip, joint(hip, heel, 36, 36, -1), heel, toe]; };
-    const fore = phase => { const shoulder = [58, 14], toe = paw(66, phase); return [shoulder, joint(shoulder, toe, 38, 40, 1), toe]; };
-    const sway = k => 7 * Math.sin(t * 5 - k * 1.3);
-    const tail = [[-90, 24], [-128, 34 + sway(1)], [-168, 22 + sway(2)], [-206, 6 + sway(3)]];
-    const line = (points, color, width) => {
-      ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath(); points.forEach(p => ctx.lineTo(...p)); ctx.stroke();
-    };
-    const far = '#5a4a9c', near = '#8f7ae0', reach = w / u;
-    ctx.lineCap = ctx.lineJoin = 'round';
-    line([[-reach, ground + 6], [reach, ground + 6]], 'rgba(185,162,255,.35)', 2);
-    const shift = reducedMotion ? 0 : t * 2 * stride / .6 % 40;
-    for (let x = -Math.ceil(reach / 40) * 40 - shift; x < reach; x += 40) line([[x, ground + 6], [x - 10, ground + 16]], 'rgba(185,162,255,.35)', 2);
-    const back = [hind(t + .5), fore(t)], front = [hind(t), fore(t + .5)];
-    for (const leg of back) line(leg, far, 12);
-    ctx.strokeStyle = near; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(...tail[0]);
-    ctx.bezierCurveTo(...tail[1], ...tail[2], ...tail[3]); ctx.stroke();
-    ctx.fillStyle = near; ctx.fill(body);
-    for (const leg of front) line(leg, '#a48ff0', 13);
-    ctx.fillStyle = '#b9a2ff'; ctx.beginPath(); ctx.arc(80, -38, 19, 0, 7); ctx.fill();
-    ctx.fillStyle = '#d9b8e8'; ctx.beginPath(); ctx.arc(82, -37, 11, 0, 7); ctx.fill();
-    ctx.fillStyle = '#270a27'; ctx.beginPath(); ctx.arc(116, -4, 4.5, 0, 7); ctx.fill();
-    for (const end of [[158, 34], [152, 42], [140, 46]]) line([[132, 22], end], 'rgba(237,241,255,.5)', 1.2);
-    // The tracked points.
-    const skeleton = [[146, 18], [82, -37], [58, 14], [2, -14], [-50, 20], tail[0]];
-    const tailTip = [tail[3]];
-    for (const part of [skeleton, ...front]) line(part, 'rgba(255,200,107,.75)', 2);
-    for (const [x, y] of [...skeleton, ...front.flat(), ...back.flatMap(leg => leg.slice(1)), ...tailTip]) {
-      ctx.fillStyle = '#ffc86b'; ctx.beginPath(); ctx.arc(x, y, 4.6, 0, 7); ctx.fill();
-      ctx.strokeStyle = '#270a27'; ctx.lineWidth = 1.5; ctx.stroke();
+    const t = reducedMotion ? .7 : time * 3.2, u = h / 330, cx = w / 2, hip = [cx, h * .5 + 3 * u * Math.sin(2 * t)];
+    const go = ([x, y], angle, length) => [x + Math.sin(angle) * length * u, y + Math.cos(angle) * length * u];
+    const chest = go(hip, Math.PI - .06, 88), head = go(chest, Math.PI - .1, 40);
+    const limb = (start, swing, bend, a, b) => { const mid = go(start, swing, a); return [start, mid, go(mid, swing + bend, b)]; };
+    const leg = p => limb(hip, .5 * Math.sin(p), -.28 - .45 * Math.max(0, Math.cos(p)), 66, 66);
+    const arm = p => limb(chest, .55 * Math.sin(p), .5, 46, 44);
+    const parts = [[leg(t + Math.PI), '#6b5bb5'], [arm(t), '#6b5bb5'], [[head, chest, hip], '#b9a2ff'], [leg(t), '#b9a2ff'], [arm(t + Math.PI), '#b9a2ff']];
+    ctx.strokeStyle = 'rgba(185,162,255,.35)'; ctx.lineWidth = 2;
+    const ground = hip[1] + 138 * u, shift = reducedMotion ? 0 : (time * 70 * u) % 40;
+    ctx.beginPath(); ctx.moveTo(0, ground); ctx.lineTo(w, ground); ctx.stroke();
+    for (let x = -shift; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x, ground); ctx.lineTo(x - 12, ground + 12); ctx.stroke(); }
+    ctx.lineCap = 'round';
+    for (const [points, color] of parts) {
+      ctx.strokeStyle = color; ctx.lineWidth = 9 * u; ctx.beginPath();
+      points.forEach(p => ctx.lineTo(...p)); ctx.stroke();
     }
-    ctx.restore();
+    ctx.fillStyle = '#b9a2ff'; ctx.beginPath(); ctx.arc(head[0], head[1] - 8 * u, 20 * u, 0, 7); ctx.fill();
+    for (const [points] of parts) for (const [x, y] of points) {
+      ctx.fillStyle = '#ffc86b'; ctx.beginPath(); ctx.arc(x, y, 5.5 * u, 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,200,107,.6)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, 11 * u, 0, 7); ctx.stroke();
+    }
+    ctx.lineCap = 'butt';
   });
 
   // A tube connector as a turning wireframe: each pair is (height, radius).
