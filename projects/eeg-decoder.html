@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EEG decoder, by Syed Rob</title>
+<meta name="description" content="An EEG decoder written from scratch in NumPy: play against it, follow a trial through it and query its database.">
+<meta property="og:title" content="EEG decoder, by Syed Rob">
+<meta property="og:description" content="An EEG decoder written from scratch in NumPy: play against it, follow a trial through it and query its database.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://syed-rob.github.io/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1430'/%3E%3Cpath d='M5 17h5l2-6 3 12 3-15 2 9h7' fill='none' stroke='%235ee7ff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="project eeg">
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="../index.html">Syed Rob</a>
+    <nav aria-label="Main">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#courses">Courses</a>
+      <a href="../index.html#clubs">Clubs</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="button small" href="../Syed-Rob-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="cover">
+  <canvas id="cap" class="cloud" role="img" aria-label="A turning 3D head with 64 electrodes that glow with the strength of the brain rhythm under each one"></canvas>
+  <div class="wrap">
+    <div class="cover-text">
+      <p><a class="back" href="../index.html#projects">All projects</a></p>
+      <h1>Which hand are they thinking about?</h1>
+      <p class="lead">A decoder that looks at two seconds of brainwaves and guesses whether someone is imagining their left or right hand.</p>
+      <p class="actions"><a class="button" href="https://mind-to-motion.streamlit.app" target="_blank" rel="noopener">Open the full app</a><a class="button quiet" href="https://github.com/syed-rob/EEG-Motor-Imagery-Decoder-Interactive-BCI-Web-App" target="_blank" rel="noopener">See the code</a></p>
+    </div>
+    <p class="small cover-note">64 real electrode recordings. Drag to turn.</p>
+    <dl class="sheet"><div><dt>When</dt><dd>August 2026 to present</dd></div><div><dt>Data</dt><dd>10 volunteers, 900 trials, 64 electrodes</dd></div><div><dt>Result</dt><dd>About 62% on average for imagined movement, 96% for the best volunteer. Chance is 50%.</dd></div><div><dt>Built with</dt><dd>Python, NumPy, SciPy, FastAPI, SQLite, Claude API, Streamlit, pytest, Claude Code</dd></div></dl>
+  </div>
+</section>
+<nav class="toc" aria-label="On this page"><div class="wrap"><a href="#play">Play</a><a href="#steps">How it works</a><a href="#results">Results</a><a href="#database">Database</a><a href="#api">API</a><a href="#agent">AI agent</a><a href="#app">The app</a></div></nav>
+
+<section class="part" id="play">
+  <div class="wrap">
+    <div class="intro"><h2>Play against it</h2><p>When you imagine moving a hand, the rhythm over the opposite side of your brain usually gets quieter. A brain-computer interface can use that to turn a thought into a command. Can you spot it?</p></div>
+    <div class="demo decoder" id="decoder-demo">
+      <figure class="scalp">
+        <canvas id="scalp" role="img" aria-label="Animated map of brain rhythm strength over the scalp, seen from above with the nose at the top"></canvas>
+        <figcaption><span><i class="key weak"></i> quieter than usual</span> <span><i class="key strong"></i> stronger than usual</span></figcaption>
+      </figure>
+      <div class="play">
+        <h3>You against the decoder <span id="trial-count"></span></h3>
+        <p>This is one recorded trial, seen from above. Imagining a hand usually quiets the <em>opposite</em> side of the brain, but the clue is faint. Which hand was it?</p>
+        <div class="choices">
+          <button type="button" class="button" data-guess="left">Left hand</button>
+          <button type="button" class="button" data-guess="right">Right hand</button>
+          <button type="button" class="button quiet" id="next-trial" hidden>Next trial</button>
+        </div>
+        <div id="verdict" class="verdict" aria-live="polite"></div>
+        <canvas id="csp" role="img" aria-label="The four signals the decoder extracts from 64 electrodes"></canvas>
+        <p class="small">The four signals the decoder boils 64 electrodes down to. It compares how strong each one is.</p>
+        <p class="score"><span>You <b id="score-you">0</b></span> <span>Decoder <b id="score-decoder">0</b></span></p>
+      </div>
+    </div>
+    
+    <p class="small honest">The decoder is really running here, in JavaScript, on trials it was never trained on. This is volunteer 7, the easiest of the ten to read.</p>
+  </div>
+</section>
+
+<section class="part" id="steps">
+  <div class="wrap">
+    <div class="intro"><h2>Follow one trial through</h2><p>The hard part is shrinking 64 noisy channels down to something a straight line can separate. I wrote each step in NumPy instead of calling a library.</p></div>
+    <div class="demo stepper"><div class="stages" role="group" aria-label="Decoder steps"><button type="button" data-step>64 electrodes</button><button type="button" data-step>4 signals</button><button type="button" data-step>4 numbers</button><button type="button" data-step>1 answer</button></div><canvas id="steps-canvas" role="img" aria-label="The signal at the chosen step"></canvas><p id="step-text" class="readout" aria-live="polite"></p></div>
+    <h3>What the four mixes listen to</h3>
+    <div class="patterns"><figure><canvas data-pattern="0" role="img" aria-label="Head map of pattern 1"></canvas><figcaption>Louder for right</figcaption></figure><figure><canvas data-pattern="1" role="img" aria-label="Head map of pattern 2"></canvas><figcaption>Louder for right</figcaption></figure><figure><canvas data-pattern="2" role="img" aria-label="Head map of pattern 3"></canvas><figcaption>Louder for left</figcaption></figure><figure><canvas data-pattern="3" role="img" aria-label="Head map of pattern 4"></canvas><figcaption>Louder for left</figcaption></figure></div>
+    <p class="small honest">Learned from volunteer 7's training runs. The nose is at the top. Gold and blue electrodes swing in opposite directions.</p>
+  </div>
+</section>
+
+<section class="part" id="results">
+  <div class="wrap">
+    <div class="intro"><h2>It works well for some people and not at all for others</h2><p>Each volunteer gets their own decoder, scored only on trials it never saw in training.</p></div>
+    <div class="demo"><p class="legend"><span><i class="mark imagined"></i> imagined movement</span><span><i class="mark real"></i> real movement</span><span><i class="line"></i> 50%, a coin flip</span></p><div id="results-chart"></div></div>
+    <div class="columns"><div><h3>What surprised me</h3><p>I expected real movement to be easier to decode than imagined movement. It wasn't: 58% on average, against 62%.</p></div>
+    <div><h3>How I guard against fooling myself</h3><p>With 45 trials per score, luck can look like skill. So I also shuffle the left and right labels and retrain. If the shuffled score is just as good, the real one means nothing.</p></div></div>
+  </div>
+</section>
+
+<section class="part" id="database">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h3>Ask the database yourself</h3>
+        <p>Every prediction the decoder made on 900 trials is stored in three SQLite tables. This is that database, running in your browser. Pick a question or write your own SQL.</p>
+        <div class="presets" id="presets"></div>
+      </div>
+      <div class="sql" id="sql-demo">
+        <label for="query">SQL query</label>
+        <textarea id="query" spellcheck="false" autocapitalize="off" rows="9"></textarea>
+        <div class="run-row"><button type="button" class="button" id="run-query">Run query</button><span id="query-status" class="small" aria-live="polite"></span></div>
+        <div class="scroll" id="query-result"></div>
+        <details><summary>Tables and columns</summary>
+<pre>subjects     subject_id, code
+trials       trial_id, subject_id, task, run, trial_no, true_hand
+predictions  prediction_id, trial_id, source, predicted_hand, p_right, score</pre></details>
+      </div>
+    </div>
+
+    
+  </div>
+</section>
+
+<section class="part" id="api">
+  <div class="wrap">
+    <div class="intro"><h2>Other programs can use it too</h2><p>A FastAPI service wraps the decoder. It checks every request and caches trained models, so only the first call has to train.</p></div>
+    <div class="split even"><div class="scroll"><table class="plain-table"><tbody>
+      <tr><td><code>GET /health</code></td><td>Is it running?</td></tr>
+      <tr><td><code>GET /models</code></td><td>What it can decode</td></tr>
+      <tr><td><code>POST /predict</code></td><td>Decode trials you send</td></tr>
+      <tr><td><code>POST /predict/recorded</code></td><td>Decode a stored trial, and save it</td></tr>
+      <tr><td><code>GET /history</code></td><td>Past predictions</td></tr>
+      <tr><td><code>GET /history/accuracy</code></td><td>Accuracy, worked out in SQL</td></tr>
+      <tr><td><code>GET /example/7/imagined</code></td><td>Trials ready to try</td></tr></tbody></table></div>
+    <pre class="json">{
+  "subject": 7,
+  "task": "imagined",
+  "predictions": [
+    {
+      "label": "left",
+      "confidence": 0.94,
+      "p_right": 0.06
+    }
+  ]
+}</pre></div>
+  </div>
+</section>
+
+<section class="part" id="agent">
+  <div class="wrap">
+    <div class="intro"><h2>An AI agent that has to show its work</h2><p>I built an agent on the Claude API to audit the accuracy numbers I publish. It can retrain models, inspect recordings, run the shuffle test and query the database.</p></div>
+    <ol class="loop"><li><b>Ask</b>The agent picks a tool, such as retraining one volunteer's decoder.</li><li><b>Measure</b>My code runs it and records the true number.</li><li><b>Report</b>The agent writes its findings.</li><li><b>Check</b>Code compares the report with the recorded numbers, and rejects it if they disagree.</li></ol>
+    <p class="small honest">So far I've tested the loop with a stand-in model, not a paid run.</p>
+  </div>
+</section>
+
+<section class="part" id="app">
+  <div class="wrap">
+    <div class="intro"><h2>The full app</h2><p>The Streamlit version lets you retrain the decoder with your own settings and watch the brain activity as a movie. More than 95 tests run on every push.</p></div>
+    <div class="gallery"><figure class="shot"><img src="../images/app-game.webp" width="1200" height="1116" alt="The game screen, with two traces and a correct guess" loading="lazy"><figcaption>Read my mind: guess a trial, then see what the decoder said.</figcaption></figure><figure class="shot"><img src="../images/app-movie.webp" width="1200" height="1116" alt="A colored head map with a time slider" loading="lazy"><figcaption>Brain movie: activity over the scalp after the cue.</figcaption></figure>
+<figure class="shot"><img src="../images/app-leaderboard.webp" width="1200" height="1004" alt="Bar chart of accuracy for ten volunteers" loading="lazy"><figcaption>Leaderboard: averages 10 rounds of testing, so its numbers differ from the chart above, which uses one prediction per trial.</figcaption></figure>
+<figure class="shot"><img src="../images/app-history.webp" width="1200" height="1088" alt="A table of stored predictions with filters" loading="lazy"><figcaption>History: every prediction, straight from the SQL database.</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="next"><div class="wrap"><a href="eeg-board.html"><span>Next project</span>EEG board</a></div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Syed Rob, Pittsburgh, PA. <a href="https://github.com/syed-rob" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.linkedin.com/in/syed-rob/" target="_blank" rel="noopener">LinkedIn</a></span>
+  <span>EEG: <a href="https://physionet.org/content/eegmmidb/1.0.0/" target="_blank" rel="noopener">PhysioNet EEG Motor Movement/Imagery Dataset</a> (Schalk et al. 2004)</span>
+</div></footer>
+
+<script src="../js/helpers.js"></script>
+<script src="../data/cap.js"></script>
+<script src="../js/cap3d.js"></script>
+<script src="../js/decoder-math.js"></script>
+<script src="../js/decoder-demo.js"></script>
+<script src="../js/decoder-steps.js"></script>
+<script src="../js/results.js"></script>
+<script src="../js/sql-demo.js"></script>
+<script src="../js/page.js"></script>
+</body>
+</html>

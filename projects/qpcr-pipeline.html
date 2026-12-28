@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qPCR pipeline, by Syed Rob</title>
+<meta name="description" content="A tested Python pipeline that finds problems in qPCR lab data. Break a made-up plate and watch it check.">
+<meta property="og:title" content="qPCR pipeline, by Syed Rob">
+<meta property="og:description" content="A tested Python pipeline that finds problems in qPCR lab data. Break a made-up plate and watch it check.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://syed-rob.github.io/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1430'/%3E%3Cpath d='M5 17h5l2-6 3 12 3-15 2 9h7' fill='none' stroke='%235ee7ff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="project qpcr">
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="../index.html">Syed Rob</a>
+    <nav aria-label="Main">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#courses">Courses</a>
+      <a href="../index.html#clubs">Clubs</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="button small" href="../Syed-Rob-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="cover">
+  <canvas data-shapes="helix helices" data-colors="#ff4f9d #ffc86b" data-points="22000" class="cloud" data-sway="4" data-x=".48" data-zoom=".68" data-says="cover-says" role="img" aria-label="A glowing DNA helix that copies itself"></canvas>
+  <div class="wrap">
+    <div class="cover-text">
+      <p><a class="back" href="../index.html#projects">All projects</a></p>
+      <h1>Catching bad lab data before anyone trusts it</h1>
+      <p class="lead">qPCR measures how much of a piece of DNA is in a sample. The machine gives you a spreadsheet. This gives you an answer, and says when not to believe it.</p>
+      <p class="actions"><a class="button" href="https://github.com/syed-rob/qpcr-pipeline" target="_blank" rel="noopener">See the code</a></p>
+    </div>
+    <p class="small cover-note"><span id="cover-says" data-helix="One copy." data-helices="One cycle later, two.">One copy.</span> Tap to run a cycle.</p>
+    <dl class="sheet"><div><dt>When</dt><dd>2026, for the Kuang Lab</dd></div><div><dt>Size</dt><dd>6 quality checks, 40+ tests</dd></div><div><dt>Built with</dt><dd>Python, pandas, NumPy, Matplotlib, pytest, GitHub Actions</dd></div><div><dt>Data here</dt><dd>All made up. No lab data is on this site.</dd></div></dl>
+  </div>
+</section>
+<nav class="toc" aria-label="On this page"><div class="wrap"><a href="#try">Break a plate</a><a href="#problem">The problem</a><a href="#checks">Six checks</a><a href="#figures">Figures</a><a href="#design">Design choices</a></div></nav>
+
+<section class="part" id="try">
+  <div class="wrap">
+    <div class="intro"><h2>Break this plate</h2><p>Each circle is a well. Two already have planted faults. Pick any well, spoil it, and the pipeline's own Python code checks the plate again.</p></div>
+    <div class="demo plate-demo">
+      <div>
+        <div id="plate" class="plate" role="group" aria-label="Plate wells. Choose one to change it."></div>
+        <div class="well-tools">
+          <p id="well-info" aria-live="polite"></p>
+          <button type="button" class="button quiet" id="well-late">Make it 3 cycles late</button>
+          <button type="button" class="button quiet" id="well-melt">Give it a wrong product</button>
+          <button type="button" class="button quiet" id="well-fix">Repair it</button>
+        </div>
+      </div>
+      <div>
+        <canvas id="curves" role="img" aria-label="Amplification curves for every well on the plate"></canvas>
+        <h3>Quality report</h3>
+        <div id="report" aria-live="polite"></div>
+        <p class="small" id="python-status">This report was made ahead of time by the same Python code. Change a well to run it live (downloads Python with pandas, about 20 MB, once).</p>
+      </div>
+    </div>
+    
+    <details class="code"><summary>Read the Python checks</summary><pre id="py-source"></pre></details>
+  
+  </div>
+</section>
+
+<section class="part" id="problem">
+  <div class="wrap">
+    <div class="columns"><div><h2>A spreadsheet isn't an analysis</h2></div><div class="stack"><p>The useful table is buried under dozens of rows of settings. A column changes name between software versions. Exporting twice silently makes a duplicate. And the real problems only show if you go looking.</p><p>So the pipeline searches for the table's header instead of assuming its row, knows the different column names, and reads each experiment once.</p></div></div>
+  </div>
+</section>
+
+<section class="part" id="checks">
+  <div class="wrap">
+    <h2>Six ways a plate can lie</h2>
+    <ul class="checks"><li class="fail"><span>Fail</span><b>Replicates disagree</b>Copies of one sample are more than 0.5 cycles apart, often a pipetting slip.</li><li class="fail"><span>Fail</span><b>Wrong product</b>A well melts more than 1 °C from the rest, or shows two peaks.</li><li class="fail"><span>Fail</span><b>Dirty control</b>A blank well amplifies before cycle 35, which points to contamination.</li><li class="warn"><span>Warn</span><b>No amplification</b>The instrument couldn't call the well.</li><li class="warn"><span>Warn</span><b>Low confidence</b>The instrument's own confidence is under 0.80.</li><li class="warn"><span>Warn</span><b>Unnamed samples</b>The plate still says "Sample 1", so nobody can trace it.</li></ul>
+  </div>
+</section>
+
+<section class="part" id="figures">
+  <div class="wrap">
+    <div class="intro"><h2>What it draws</h2><p>One command turns a raw file into a report and these figures.</p></div>
+    <figure class="shot full"><img src="../images/qpcr-plate.webp" width="1463" height="451" alt="A plate map with problem wells colored" loading="lazy"><figcaption>Plate map: the problem wells stand out by position.</figcaption></figure>
+    <div class="gallery"><figure class="shot "><img src="../images/qpcr-amplification.webp" width="1400" height="900" alt="Amplification curves" loading="lazy"><figcaption>One replicate rises about three cycles after its two partners.</figcaption></figure><figure class="shot "><img src="../images/qpcr-melt.webp" width="1400" height="900" alt="Melt curves with one peak out of place" loading="lazy"><figcaption>One well melts near 86 °C instead of 80 °C: a different product.</figcaption></figure><figure class="shot "><img src="../images/qpcr-standard-curve.webp" width="1400" height="900" alt="A straight-line standard curve" loading="lazy"><figcaption>A dilution series, fitted to measure how efficient the reaction is.</figcaption></figure><figure class="shot "><img src="../images/qpcr-ct.webp" width="1400" height="800" alt="Mean cycle by sample with error bars" loading="lazy"><figcaption>The late replicate shows up as a wide error bar.</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="part" id="design">
+  <div class="wrap">
+    <h2>Choices I'd make again</h2>
+    <div class="columns three"><div><h3>Checks return data</h3><p>They don't print. The same check serves the command line, a notebook and a test.</p></div><div><h3>Exit codes mean something</h3><p>A bad run exits with 1, so it can stop a larger workflow.</p></div><div><h3>Answers worked out by hand</h3><p>A reaction that doubles every cycle must come out at exactly 100% efficiency. Tests check against that, not against last week's output.</p></div></div>
+  </div>
+</section>
+
+<section class="next"><div class="wrap"><a href="prosthetic-hand.html"><span>Next project</span>Prosthetic hand</a></div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Syed Rob, Pittsburgh, PA. <a href="https://github.com/syed-rob" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.linkedin.com/in/syed-rob/" target="_blank" rel="noopener">LinkedIn</a></span>
+  <span>EEG: <a href="https://physionet.org/content/eegmmidb/1.0.0/" target="_blank" rel="noopener">PhysioNet EEG Motor Movement/Imagery Dataset</a> (Schalk et al. 2004)</span>
+</div></footer>
+
+<script src="../js/helpers.js"></script>
+<script src="../js/shapes.js"></script>
+<script src="../js/particles.js"></script>
+<script src="../data/plate.js"></script>
+<script src="../js/qpcr-demo.js"></script>
+<script src="../js/page.js"></script>
+</body>
+</html>

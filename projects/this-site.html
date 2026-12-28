@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This website, by Syed Rob</title>
+<meta name="description" content="How this portfolio runs JavaScript, SQL, C and Python in the browser without a framework.">
+<meta property="og:title" content="This website, by Syed Rob">
+<meta property="og:description" content="How this portfolio runs JavaScript, SQL, C and Python in the browser without a framework.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://syed-rob.github.io/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1430'/%3E%3Cpath d='M5 17h5l2-6 3 12 3-15 2 9h7' fill='none' stroke='%235ee7ff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="project site">
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="../index.html">Syed Rob</a>
+    <nav aria-label="Main">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#courses">Courses</a>
+      <a href="../index.html#clubs">Clubs</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="button small" href="../Syed-Rob-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="cover">
+  <canvas data-shapes="tags js sql c python" data-colors="#5a7dff #5ee7ff" data-points="22000" class="cloud" data-sway=".4" data-x=".44" data-zoom=".86" role="img" aria-label="Glowing code symbols that turn into the names of programming languages"></canvas>
+  <div class="wrap">
+    <div class="cover-text">
+      <p><a class="back" href="../index.html#projects">All projects</a></p>
+      <h1>Four languages in one web page</h1>
+      <p class="lead">The demos on this site aren't videos. Each one runs real code in your browser.</p>
+      
+    </div>
+    <p class="small cover-note">Tap for the next language.</p>
+    <dl class="sheet"><div><dt>When</dt><dd>December 2026</dd></div><div><dt>Built with</dt><dd>HTML, CSS, JavaScript, C, SQL, Python</dd></div><div><dt>Framework</dt><dd>None. Open the file and it works.</dd></div><div><dt>Made with</dt><dd>Claude Code, for building and testing</dd></div></dl>
+  </div>
+</section>
+<nav class="toc" aria-label="On this page"><div class="wrap"><a href="#parts">What runs where</a><a href="#choices">Choices</a><a href="#tests">Tests</a></div></nav>
+
+<section class="part" id="parts">
+  <div class="wrap">
+    <h2>What runs where</h2>
+    <div class="columns runs">
+      <div><h3>JavaScript</h3><p>Draws every animation and runs the EEG decoder. A test checks that its answers match the Python original on all 15 trials.</p><a href="eeg-decoder.html#play">Play the decoder</a></div>
+      <div><h3>SQL</h3><p>SQLite, compiled to WebAssembly, holds 900 predictions. Your queries run on your own private copy.</p><a href="eeg-decoder.html#database">Query the database</a></div>
+      <div><h3>C</h3><p>A notch filter and a Fourier transform, compiled to WebAssembly, run on every frame of the signal demo.</p><a href="eeg-board.html#spectrum-lab">Try the filter</a></div>
+      <div><h3>Python</h3><p>The pipeline's own checking code runs through Pyodide. It's about 20 MB, so it only downloads if you change a well.</p><a href="qpcr-pipeline.html#try">Break a plate</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="choices">
+  <div class="wrap">
+    <h2>Small choices that add up</h2>
+    <div class="columns three"><div><h3>Nothing moves off screen</h3><p>Each animation stops when you scroll past it, to save battery. If your device asks for less motion, they hold still.</p></div><div><h3>Load it when it's needed</h3><p>The recordings, the database and Python wait until you're near the demo that uses them.</p></div><div><h3>Say what's real</h3><p>Every demo is labeled as recorded, simulated or made up.</p></div></div>
+  </div>
+</section>
+
+<section class="part" id="tests">
+  <div class="wrap">
+    <div class="intro"><h2>Tested in two languages</h2><p>Python tests check the database and the plate checks. JavaScript tests check the decoder, and compare the C Fourier transform with one written out the slow way.</p></div>
+  </div>
+</section>
+
+<section class="next"><div class="wrap"><a href="eeg-decoder.html"><span>Next project</span>EEG decoder</a></div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Syed Rob, Pittsburgh, PA. <a href="https://github.com/syed-rob" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.linkedin.com/in/syed-rob/" target="_blank" rel="noopener">LinkedIn</a></span>
+  <span>EEG: <a href="https://physionet.org/content/eegmmidb/1.0.0/" target="_blank" rel="noopener">PhysioNet EEG Motor Movement/Imagery Dataset</a> (Schalk et al. 2004)</span>
+</div></footer>
+
+<script src="../js/helpers.js"></script>
+<script src="../js/shapes.js"></script>
+<script src="../js/particles.js"></script>
+<script src="../js/page.js"></script>
+</body>
+</html>

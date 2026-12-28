@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syed Rob, neuro and engineering projects</title>
+<meta name="description" content="Syed Rob, Carnegie Mellon sophomore. Brain-signal decoding, medical hardware and lab software, with projects you can run in the page.">
+<meta property="og:title" content="Syed Rob, neuro and engineering projects">
+<meta property="og:description" content="Syed Rob, Carnegie Mellon sophomore. Brain-signal decoding, medical hardware and lab software, with projects you can run in the page.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://syed-rob.github.io/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1430'/%3E%3Cpath d='M5 17h5l2-6 3 12 3-15 2 9h7' fill='none' stroke='%235ee7ff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#main">Syed Rob</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#skills">Skills</a>
+      <a href="#courses">Courses</a>
+      <a href="#clubs">Clubs</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="button small" href="Syed-Rob-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <canvas class="cloud" data-shapes="brain open" data-colors="#ff4f9d #5ee7ff" data-points="26000" data-x=".42" data-zoom=".84" data-says="hero-says" role="img" aria-label="A glowing 3D brain made of thousands of points, which flows into the shape of a hand and back"></canvas>
+  <div class="wrap hero-text">
+    <h1><span>Syed</span> <span>Rob</span></h1>
+    <p class="lead">I study how the brain produces movement, and I build the hardware and software that read those signals.</p>
+    <p class="actions">
+      <a class="button" href="#projects">See the projects</a>
+      <a class="button quiet" href="https://github.com/syed-rob" target="_blank" rel="noopener">GitHub</a>
+      <a class="button quiet" href="https://www.linkedin.com/in/syed-rob/" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+  </div>
+  <p class="wrap hero-note"><span id="hero-says" data-brain="It starts as a signal here." data-open="It ends as a movement here.">It starts as a signal here.</span> Tap to follow it, drag to turn it.</p>
+</section>
+
+<section class="band plain" id="about">
+  <div class="wrap about">
+    <img class="portrait" src="images/portrait.webp" width="640" height="800" alt="Portrait of Syed Rob">
+    <div class="about-text">
+      <h2>About me</h2>
+      <p>I'm a sophomore at Carnegie Mellon studying computational neuroscience and biomedical engineering, and I plan to move into electrical and computer engineering.</p>
+      <p>What pulls me in is the gap between a messy signal and a useful answer. My EEG decoder turns two seconds of brainwaves into a guess about which hand someone is imagining. My lab pipeline reads instrument files and says which results to trust. In Robo Club, I write the motor code that closes a prosthetic hand.</p>
+      <p>I like to understand each layer myself, so I've written the machine learning from scratch, designed the parts and programmed the boards.</p>
+    </div>
+    <dl class="sheet">
+      <div><dt>School</dt><dd>Carnegie Mellon University</dd></div>
+      <div><dt>Degree</dt><dd>B.S. in Computational Neuroscience &amp; Biomedical Engineering, May 2029</dd></div>
+      <div><dt>Research</dt><dd>Kuang Lab and Cook Lab</dd></div>
+      <div><dt>Building</dt><dd>Brain-computer interfaces, prosthetics and lab software</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band eeg" id="projects">
+  <div class="wrap">
+    <div class="intro"><h2>Projects</h2><p>Each one has its own page, with something you can try.</p></div>
+    <div class="cards">
+  <a class="card big c-eeg" href="projects/eeg-decoder.html">
+    <span class="thumb"><canvas id="cap" role="img" aria-label="A turning 3D head with 64 electrodes that glow with the strength of the brain rhythm under each one"></canvas></span>
+    <span class="card-text"><b>EEG decoder</b><span>Which hand is someone imagining? A decoder written from scratch, with a web app, an API, a SQL database and an AI agent. Play against it.</span><span class="tools">Python, NumPy, FastAPI, SQL, Claude API</span></span>
+  </a>
+  <a class="card c-board" href="projects/eeg-board.html">
+    <span class="thumb"><canvas data-shapes="calm alpha" data-colors="#ff6fae #ffc86b" data-points="7000" data-tilt=".5" data-turn="-.35" data-sway=".25" data-zoom=".95" role="img" aria-label="A glowing landscape of brain rhythms, with a ridge that rises when the eyes close"></canvas></span>
+    <span class="card-text"><b>EEG and ECG board</b><span>Low-cost hardware that reads body signals, and code that tells closed eyes from open ones.</span><span class="tools">C/C++, Arduino, ESP32, scikit-learn</span></span>
+  </a>
+  <a class="card c-qpcr" href="projects/qpcr-pipeline.html">
+    <span class="thumb"><canvas data-shapes="helix helices" data-colors="#ff4f9d #ffc86b" data-points="7000" data-sway="4" data-zoom=".86" role="img" aria-label="A glowing DNA helix that copies itself"></canvas></span>
+    <span class="card-text"><b>qPCR pipeline</b><span>Reads raw lab files and catches bad data before anyone trusts it. Break a plate and see.</span><span class="tools">Python, pandas, pytest</span></span>
+  </a>
+  <a class="card c-hand" href="projects/prosthetic-hand.html">
+    <span class="thumb"><canvas data-shapes="open fist" data-colors="#5ee7ff #7fd8c4" data-points="7000" data-turn=".5" data-sway=".5" data-zoom=".86" role="img" aria-label="A glowing hand that opens and closes"></canvas></span>
+    <span class="card-text"><b>Accessible prosthetic hand</b><span>Motor-control software for an affordable robotic hand, built with a Robo Club team.</span><span class="tools">C/C++, sensors, motors, simulation</span></span>
+  </a>
+  <a class="card c-site" href="projects/this-site.html">
+    <span class="thumb"><canvas data-shapes="tags js sql c python" data-colors="#5a7dff #5ee7ff" data-points="7000" data-sway=".4" data-zoom=".98" role="img" aria-label="Glowing code symbols that turn into the names of programming languages"></canvas></span>
+    <span class="card-text"><b>This website</b><span>Four languages running inside a web page, with no framework.</span><span class="tools">JavaScript, C, SQL, Python</span></span>
+  </a>
+    </div>
+  </div>
+</section>
+
+<section class="band plum" id="research">
+  <div class="wrap">
+    <h2>Research</h2>
+    <article class="study">
+      <figure><canvas id="art-pose" role="img" aria-label="A walking stick figure with its joints marked"></canvas><figcaption>An illustration of pose estimation, not lab data.</figcaption></figure>
+      <div>
+        <h3>Lead Undergraduate Researcher, Kuang Lab</h3>
+        <p class="where">Quantitative genetics and neuroscience, Carnegie Mellon. January 2026 to present</p>
+        <p>I trained a deep-learning vision model (DeepLabCut) to find body joints in video, so movement can be measured instead of judged by eye. It learned from 100 videos and I checked it on footage it had never seen. I also teach lab techniques to 4 other undergraduates.</p>
+        <p>I also built the lab's qPCR data pipeline. It handles results across 24 samples, works out fold changes and flags outliers. <a href="projects/qpcr-pipeline.html">Read about the pipeline</a></p>
+      </div>
+    </article>
+    <article class="study flip">
+      <figure><canvas id="art-part" role="img" aria-label="A wireframe tube connector turning slowly"></canvas><figcaption>An illustration of a 3D part, not the real device.</figcaption></figure>
+      <div>
+        <h3>Undergraduate Researcher, Cook Lab</h3>
+        <p class="where">Biomedical engineering, Carnegie Mellon. January 2026 to present</p>
+        <p>The lab is developing an NIH-funded Pulmonary Assist Device. I design components for it in SolidWorks and 3D-print them, and I've worked across 3 prototypes so far.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band skills" id="skills">
+  <div class="wrap">
+    <div class="intro"><h2>Skills, and where I used them</h2><p class="map-hint">Point at a skill to see its projects, or at a project to see its skills.</p></div>
+    <svg id="skill-map" viewBox="0 0 1160 660" role="group" aria-label="Map of skills joined to the projects that use them"></svg>
+    <details><summary>See it as a table</summary><div class="scroll"><table id="skill-table"></table></div></details>
+    <dl class="sheet toolkit">
+      <div><dt>Languages</dt><dd>Python, C, C++, JavaScript, HTML, CSS, SQL, MATLAB, R</dd></div>
+      <div><dt>Software engineering</dt><dd>Object-oriented programming, data structures and algorithms, REST APIs, client-server, unit testing</dd></div>
+      <div><dt>Frameworks and libraries</dt><dd>FastAPI, SQLite, Pydantic, Streamlit, Plotly, pytest, NumPy, pandas, SciPy, scikit-learn, PyTorch</dd></div>
+      <div><dt>Tools</dt><dd>Git, GitHub, GitHub Actions, Linux command line, Streamlit Community Cloud, Arduino, ESP32</dd></div>
+      <div><dt>AI coding tools</dt><dd>Claude Code, prompt writing, review and validation of AI-generated code</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band plain" id="courses">
+  <div class="wrap">
+    <div class="intro"><h2>Courses</h2><p>What I've studied at Carnegie Mellon. Each picture shows one idea from the class.</p></div>
+    <h3 class="subject">Computer science</h3>
+    <div class="courses three">
+      <article><canvas id="art-imperative" role="img" aria-label="Numbers dropping into a binary search tree"></canvas><div><h4>Principles of Imperative Computation</h4><p>Programming in C, building data structures by hand, and proving that code does what it should.</p><ul class="topics"><li>Contracts and loop invariants</li><li>Searching and sorting: binary search, quicksort</li><li>Stacks, queues and linked lists</li><li>Hash tables and dictionaries</li><li>Binary search trees, AVL trees, heaps</li><li>Graphs, spanning trees and union-find</li><li>Pointers and memory in C</li><li>Running time (big-O)</li></ul><p class="used"><b>Where it shows up:</b> the C filter and Fourier transform on this site.</p></div></article>
+      <article><canvas id="art-programming" role="img" aria-label="A tree drawn by a function that calls itself"></canvas><div><h4>Fundamentals of Programming</h4><p>Programming in Python, from the first loop to a substantial program of your own.</p><ul class="topics"><li>Loops, conditionals and functions</li><li>Strings, lists, sets and dictionaries</li><li>Objects and classes</li><li>Recursion</li><li>Interactive graphics and animation</li><li>Top-down design</li><li>Testing and debugging</li><li>Efficiency of algorithms</li></ul><p class="used"><b>Where it shows up:</b> every project here.</p></div></article>
+      <article><canvas id="art-discrete" role="img" aria-label="Points on a circle joined by multiplication"></canvas><div><h4>Concepts of Mathematics</h4><p>Discrete math for computer science: how to think in logic, count carefully and write a proof.</p><ul class="topics"><li>Propositional logic</li><li>Proof techniques</li><li>Mathematical induction</li><li>Sets, functions and relations</li><li>Combinatorics (counting)</li><li>Number theory and modular arithmetic</li><li>Sizes of infinite sets</li></ul><p class="used"><b>Where it shows up:</b> counting steps when I choose an algorithm, and checking that code is right.</p></div></article>
+    </div>
+    <h3 class="subject">Engineering</h3>
+    <div class="courses two">
+      <article><canvas id="art-ece" role="img" aria-label="A square wave and the curved voltage across a capacitor"></canvas><div><h4>Intro to Electrical &amp; Computer Engineering</h4><p>How electronics become computers and networks, with hands-on labs.</p><ul class="topics"><li>Electronic circuits</li><li>Logic circuits and computer architecture</li><li>Analog and digital signal processing</li><li>Wired and wireless communication</li><li>Memory and data storage</li><li>Machine learning</li><li>Cryptography and data security</li></ul><p class="used"><b>Where it shows up:</b> the EEG and ECG board.</p></div></article>
+      <article><canvas id="art-pcb" role="img" aria-label="Copper traces routing themselves across a circuit board"></canvas><div><h4>Introduction to Printed Circuit Board Design</h4><p>Taking a circuit from a schematic to a working board in your hand.</p><ul class="topics"><li>Reading and changing schematics</li><li>Board layout with commercial design tools</li><li>Ordering a board from a manufacturer</li><li>Choosing and buying parts</li><li>Populating (assembling) the board</li><li>Testing that it works</li></ul><p class="used"><b>Where it shows up:</b> the hardware side of projects like the EEG and ECG board.</p></div></article>
+      <article><canvas id="art-robots" role="img" aria-label="A small robot steering around obstacles"></canvas><div><h4>Fun with Robots</h4><p>How to build a robot, hardware and software. Labs on a real Romi robot build up to one that navigates on its own.</p><ul class="topics"><li>Circuits</li><li>Motors</li><li>Sensors</li><li>Robot programming</li><li>Control</li><li>Autonomous navigation</li></ul><p class="used"><b>Where it shows up:</b> the prosthetic hand, where sensors guide motors.</p></div></article>
+      <article><canvas id="art-bme" role="img" aria-label="A heartbeat trace"></canvas><div><h4>Intro to Biomedical Engineering</h4><p>Math, physics and biology applied to problems in the body.</p><ul class="topics"><li>Cellular and molecular biotechnology</li><li>Biomechanics</li><li>Biomaterials and tissue engineering</li><li>Biomedical imaging and signal processing</li><li>Reading experimental data</li><li>Judging current medical technology</li></ul><p class="used"><b>Where it shows up:</b> the prosthetic hand and Cook Lab parts.</p></div></article>
+    </div>
+    <h3 class="subject">Math and physics</h3>
+    <div class="courses four">
+      <article><canvas id="art-calc1" role="img" aria-label="A tangent line sliding along a curve as the area under it fills"></canvas><div><h4>Differential and Integral Calculus</h4><p>Slopes and areas: how fast something changes, and how it adds up.</p><p class="used"><b>Where it shows up:</b> the braking in the robotic hand, which reacts to speed.</p></div></article>
+      <article><canvas id="art-calc2" role="img" aria-label="A Taylor series matching a sine wave as terms are added"></canvas><div><h4>Integration and Approximation</h4><p>Harder integrals, and building a function out of simpler pieces.</p><p class="used"><b>Where it shows up:</b> splitting a signal into its frequencies.</p></div></article>
+      <article><canvas id="art-phys1" role="img" aria-label="A thrown ball with arrows for its sideways and upward speed"></canvas><div><h4>Physics I for Engineering Students</h4><p>Motion, forces, energy and heat, using calculus.</p><p class="used"><b>Where it shows up:</b> the moving finger in the robotic hand model.</p></div></article>
+      <article><canvas id="art-phys2" role="img" aria-label="Electric field lines running between two charges"></canvas><div><h4>Physics II for Engineering and Physics Students</h4><p>Electricity, magnetism and waves, using calculus.</p><p class="used"><b>Where it shows up:</b> the voltages that EEG electrodes pick up.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band board" id="clubs">
+  <div class="wrap">
+    <h2>Clubs and leadership</h2>
+    <div class="clubs">
+      <article class="wide">
+        <svg class="people" viewBox="0 0 260 260" role="img" aria-label="Syed in the middle, linked to 15 teaching assistants and 10 faculty instructors"><path d="M130 130L191 142" stroke="#ffc86b"/><circle cx="191" cy="142" r="8" fill="#ffc86b"/><path d="M130 130L172 176" stroke="#ffc86b"/><circle cx="172" cy="176" r="8" fill="#ffc86b"/><path d="M130 130L137 192" stroke="#ffc86b"/><circle cx="137" cy="192" r="8" fill="#ffc86b"/><path d="M130 130L100 184" stroke="#ffc86b"/><circle cx="100" cy="184" r="8" fill="#ffc86b"/><path d="M130 130L74 156" stroke="#ffc86b"/><circle cx="74" cy="156" r="8" fill="#ffc86b"/><path d="M130 130L69 118" stroke="#ffc86b"/><circle cx="69" cy="118" r="8" fill="#ffc86b"/><path d="M130 130L88 84" stroke="#ffc86b"/><circle cx="88" cy="84" r="8" fill="#ffc86b"/><path d="M130 130L123 68" stroke="#ffc86b"/><circle cx="123" cy="68" r="8" fill="#ffc86b"/><path d="M130 130L160 76" stroke="#ffc86b"/><circle cx="160" cy="76" r="8" fill="#ffc86b"/><path d="M130 130L186 104" stroke="#ffc86b"/><circle cx="186" cy="104" r="8" fill="#ffc86b"/><path d="M130 130L235 130" stroke="#5ee7ff"/><circle cx="235" cy="130" r="8" fill="#5ee7ff"/><path d="M130 130L226 173" stroke="#5ee7ff"/><circle cx="226" cy="173" r="8" fill="#5ee7ff"/><path d="M130 130L200 208" stroke="#5ee7ff"/><circle cx="200" cy="208" r="8" fill="#5ee7ff"/><path d="M130 130L162 230" stroke="#5ee7ff"/><circle cx="162" cy="230" r="8" fill="#5ee7ff"/><path d="M130 130L119 234" stroke="#5ee7ff"/><circle cx="119" cy="234" r="8" fill="#5ee7ff"/><path d="M130 130L78 221" stroke="#5ee7ff"/><circle cx="78" cy="221" r="8" fill="#5ee7ff"/><path d="M130 130L45 192" stroke="#5ee7ff"/><circle cx="45" cy="192" r="8" fill="#5ee7ff"/><path d="M130 130L27 152" stroke="#5ee7ff"/><circle cx="27" cy="152" r="8" fill="#5ee7ff"/><path d="M130 130L27 108" stroke="#5ee7ff"/><circle cx="27" cy="108" r="8" fill="#5ee7ff"/><path d="M130 130L45 68" stroke="#5ee7ff"/><circle cx="45" cy="68" r="8" fill="#5ee7ff"/><path d="M130 130L77 39" stroke="#5ee7ff"/><circle cx="77" cy="39" r="8" fill="#5ee7ff"/><path d="M130 130L119 26" stroke="#5ee7ff"/><circle cx="119" cy="26" r="8" fill="#5ee7ff"/><path d="M130 130L162 30" stroke="#5ee7ff"/><circle cx="162" cy="30" r="8" fill="#5ee7ff"/><path d="M130 130L200 52" stroke="#5ee7ff"/><circle cx="200" cy="52" r="8" fill="#5ee7ff"/><path d="M130 130L226 87" stroke="#5ee7ff"/><circle cx="226" cy="87" r="8" fill="#5ee7ff"/><circle cx="130" cy="130" r="25" fill="#ff6fae"/><text x="130" y="136" text-anchor="middle">Syed</text></svg>
+        <div><h3>Eureka, Head Teaching Assistant</h3><p class="where">First-year seminar. May 2026 to present</p>
+        <p>I lead and coordinate <b class="c-cyan">15 teaching assistants</b> and <b class="c-gold">10 faculty instructors</b>, and I'm the liaison to the director of first-year programs.</p></div>
+      </article>
+      <article>
+        <svg class="art hand-art small-art" viewBox="0 0 400 250" role="img" aria-label="Drawing of a robotic hand opening and closing">
+      <g transform="translate(112 16) scale(1.08)"><rect class="solid" x="58" y="172" width="84" height="40" rx="8"/>
+      <g class="curl"><rect x="50" y="42" width="22" height="66" rx="8"/><rect x="76" y="30" width="22" height="78" rx="8"/><rect x="102" y="28" width="22" height="80" rx="8"/><rect x="128" y="40" width="22" height="68" rx="8"/></g>
+      <rect class="solid" x="48" y="100" width="104" height="78" rx="16"/><rect class="thumb" x="22" y="108" width="20" height="46" rx="9"/>
+      <circle cx="74" cy="126" r="5"/><circle cx="100" cy="126" r="5"/><circle cx="126" cy="126" r="5"/></g></svg>
+        <div><h3>Robo Club, Accessible Prosthetics</h3><p class="where">Software and hardware team. August 2026 to present</p>
+        <p>We're building a prosthetic hand that costs less. I work on the code that ties its sensors to its motors. <a href="projects/prosthetic-hand.html">See the project</a></p></div>
+      </article>
+      <article>
+        <svg class="buggy" viewBox="0 0 400 150" role="img" aria-label="Drawing of a buggy rolling along a road">
+        <path class="road" d="M0 128H400"/><g class="car"><path d="M70 104Q90 62 190 58T330 98Q336 110 322 112H84Q68 114 70 104Z"/><path class="glass" d="M150 72Q190 56 236 70L226 86H156Z"/>
+        <g class="wheel" style="transform-origin:120px 112px"><circle cx="120" cy="112" r="16"/><path d="M120 96V128M104 112H136"/></g><g class="wheel" style="transform-origin:284px 112px"><circle cx="284" cy="112" r="16"/><path d="M284 96V128M268 112H300"/></g></g></svg>
+        <div><h3>Fringe Buggy, mechanic and pusher</h3>
+        <p>Buggy is Carnegie Mellon's relay race: teams build small, driver-steered cars and push them up the hills. I help fix ours, and push it.</p></div>
+      </article>
+      <article>
+        <div><h3>Alpha Phi Omega, President</h3><p class="where">Service fraternity. Previously VP of Service</p></div>
+      </article>
+      <article>
+        <div><h3>Engineers Without Borders, Biomedical Engineering Society and IEEE</h3><p class="where">Member</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <canvas id="neurons" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2>Say hello</h2>
+    <p>Want to talk about brains, robots or code? Email me, or send a message on LinkedIn.</p>
+    <p class="email" id="email">srob@andrew.cmu.edu</p>
+    <p class="actions">
+      <button type="button" class="button" id="copy-email">Copy email</button>
+      <a class="button quiet" href="https://www.linkedin.com/in/syed-rob/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="button quiet" href="Syed-Rob-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </p>
+    <div class="repos">
+      <h3>Latest on GitHub</h3>
+      <ul id="repos">
+        <li><a href="https://github.com/syed-rob/EEG-Motor-Imagery-Decoder-Interactive-BCI-Web-App" target="_blank" rel="noopener">EEG-Motor-Imagery-Decoder-Interactive-BCI-Web-App</a></li>
+        <li><a href="https://github.com/syed-rob/qpcr-pipeline" target="_blank" rel="noopener">qpcr-pipeline</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>Syed Rob, Pittsburgh, PA. <a href="https://github.com/syed-rob" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.linkedin.com/in/syed-rob/" target="_blank" rel="noopener">LinkedIn</a></span>
+  <span>EEG: <a href="https://physionet.org/content/eegmmidb/1.0.0/" target="_blank" rel="noopener">PhysioNet EEG Motor Movement/Imagery Dataset</a> (Schalk et al. 2004)</span>
+</div></footer>
+
+<script src="js/helpers.js"></script>
+<script src="data/cap.js"></script>
+<script src="js/shapes.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/cap3d.js"></script>
+<script src="js/research.js"></script>
+<script src="js/skills.js"></script>
+<script src="js/courses.js"></script>
+<script src="js/page.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EEG board, by Syed Rob</title>
+<meta name="description" content="A low-cost EEG and ECG board: follow the signal from the scalp to a classifier, and try the filter.">
+<meta property="og:title" content="EEG board, by Syed Rob">
+<meta property="og:description" content="A low-cost EEG and ECG board: follow the signal from the scalp to a classifier, and try the filter.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://syed-rob.github.io/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1430'/%3E%3Cpath d='M5 17h5l2-6 3 12 3-15 2 9h7' fill='none' stroke='%235ee7ff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="project board">
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="../index.html">Syed Rob</a>
+    <nav aria-label="Main">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#courses">Courses</a>
+      <a href="../index.html#clubs">Clubs</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="button small" href="../Syed-Rob-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="cover">
+  <canvas data-shapes="calm alpha" data-colors="#ff6fae #ffc86b" data-points="22000" class="cloud" data-tilt=".5" data-turn="-.35" data-sway=".25" data-x=".5" data-zoom=".62" data-says="cover-says" role="img" aria-label="A glowing landscape of brain rhythms, with a ridge that rises when the eyes close"></canvas>
+  <div class="wrap">
+    <div class="cover-text">
+      <p><a class="back" href="../index.html#projects">All projects</a></p>
+      <h1>Reading body signals on a low-cost board</h1>
+      <p class="lead">A brainwave at the scalp is a few millionths of a volt. This project gets it from skin to a decision in code.</p>
+      
+    </div>
+    <p class="small cover-note"><span id="cover-says" data-calm="Eyes open." data-alpha="Eyes closed: the 10 Hz ridge rises.">Eyes open.</span> A drawing, not a recording. Tap to switch.</p>
+    <dl class="sheet"><div><dt>When</dt><dd>August 2026 to present</dd></div><div><dt>Signals</dt><dd>EEG (brain) and ECG (heart)</dd></div><div><dt>Result</dt><dd>Tells open eyes from closed eyes with over 80% accuracy</dd></div><div><dt>Built with</dt><dd>C/C++, Python, scikit-learn, Arduino, ESP32</dd></div></dl>
+  </div>
+</section>
+<nav class="toc" aria-label="On this page"><div class="wrap"><a href="#chain">Signal chain</a><a href="#firmware">Firmware</a><a href="#spectrum-lab">Try the filter</a><a href="#classifier">Classifier</a></div></nav>
+
+<section class="part" id="chain">
+  <div class="wrap">
+    <div class="intro"><h2>From skin to screen</h2><p>Pick a stage to see what it does to the signal.</p></div>
+    <div class="demo stepper"><div class="stages" role="group" aria-label="Stages of the signal chain"><button type="button" data-stage>Electrodes</button><button type="button" data-stage>Amplifier</button><button type="button" data-stage>60 Hz notch</button><button type="button" data-stage>Band-pass</button><button type="button" data-stage>Arduino</button><button type="button" data-stage>FFT in Python</button></div><canvas id="chain-canvas" role="img" aria-label="The signal at the chosen stage"></canvas><p id="stage-text" class="readout" aria-live="polite"></p></div>
+    <p class="small honest">A simulated signal, drawn to show the idea. It isn't a recording from the board.</p>
+  </div>
+</section>
+
+<section class="part" id="firmware">
+  <div class="wrap">
+    <div class="columns"><div><h2>Sampling on time</h2><p>The boards read the voltage at a steady pace and stream every value over serial to Python. If the pace wobbles, every frequency measured later is wrong.</p></div>
+    <div><h2>Trusting the numbers</h2><p>I checked the signal against an oscilloscope and a sound card. Two instruments that disagree with the board point to a bug before the data does.</p></div></div>
+  </div>
+</section>
+
+<section class="part" id="spectrum-lab">
+  <div class="wrap">
+    <div class="intro"><h2>Find the rhythm under the hum</h2><p>When you close your eyes, a 10 Hz rhythm called alpha rises at the back of your head. A classifier can learn that jump, once the hum from the wall is out of the way.</p></div>
+    <div class="demo scope">
+      <div class="controls" role="group" aria-label="Signal settings">
+        <label><input type="checkbox" id="eyes-closed"> Close the eyes</label>
+        <label><input type="checkbox" id="mains-hum" checked> 60 Hz mains hum</label>
+        <label><input type="checkbox" id="notch-filter"> Notch filter</label>
+      </div>
+      <canvas id="spectrum" role="img" aria-label="A simulated EEG signal and its frequency spectrum"></canvas>
+      <p id="spectrum-text" class="readout" aria-live="polite"></p>
+    </div>
+    
+    <p class="small honest">The signal is simulated. The filter and the Fourier transform are C, compiled to WebAssembly and run on every frame.</p>
+    <details class="code"><summary>Read the C code</summary><pre id="c-source"></pre></details>
+  
+  </div>
+</section>
+
+<section class="part" id="classifier">
+  <div class="wrap">
+    <div class="intro"><h2>Eyes open or closed?</h2><p>Python turns each stretch of signal into frequencies in real time. A scikit-learn classifier uses them to tell open eyes from closed ones, and gets it right over 80% of the time.</p></div>
+  </div>
+</section>
+
+<section class="next"><div class="wrap"><a href="qpcr-pipeline.html"><span>Next project</span>qPCR pipeline</a></div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Syed Rob, Pittsburgh, PA. <a href="https://github.com/syed-rob" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.linkedin.com/in/syed-rob/" target="_blank" rel="noopener">LinkedIn</a></span>
+  <span>EEG: <a href="https://physionet.org/content/eegmmidb/1.0.0/" target="_blank" rel="noopener">PhysioNet EEG Motor Movement/Imagery Dataset</a> (Schalk et al. 2004)</span>
+</div></footer>
+
+<script src="../js/helpers.js"></script>
+<script src="../js/shapes.js"></script>
+<script src="../js/particles.js"></script>
+<script src="../js/signal-chain.js"></script>
+<script src="../js/spectrum-demo.js"></script>
+<script src="../js/page.js"></script>
+</body>
+</html>
