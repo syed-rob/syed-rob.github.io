@@ -15,7 +15,7 @@
 
 I'm Syed Rob, a Carnegie Mellon sophomore working on brain signals, medical hardware and lab software.
 This site runs **JavaScript, SQL, C and Python in the browser**, with no framework, no server and no build step.
-I directed and reviewed the build with [Claude Code](#how-i-built-it-with-claude-code), and 14 automated tests check it on every push.
+I directed and reviewed the build with [Claude Code](#how-i-built-it-with-claude-code), and 15 automated tests check it on every push.
 
 **Contents:** [Demos](#try-the-demos) · [Pages](#whats-on-the-site) · [How it fits together](#how-it-fits-together) · [Run it](#run-it) · [Rebuild it](#rebuild-the-data-and-the-c-code) · [Tests](#tests) · [Claude Code](#how-i-built-it-with-claude-code) · [Data](#data-and-privacy)
 
@@ -58,7 +58,7 @@ I directed and reviewed the build with [Claude Code](#how-i-built-it-with-claude
 |---|---|
 | [Home](https://syed-rob.github.io) | A 3D brain that turns into a hand, then about me, projects, research, a map of skills, courses, clubs and contact |
 | [EEG decoder](https://syed-rob.github.io/projects/eeg-decoder.html) | Guessing left or right hand from two seconds of brainwaves, step by step, plus the results, database, API, AI agent and app |
-| [EEG and ECG board](https://syed-rob.github.io/projects/eeg-board.html) | A low-cost design for reading body signals, coded and simulated while the hardware is built |
+| [EEG and ECG board](https://syed-rob.github.io/projects/eeg-board.html) | A low-cost brain and heart signal board: circuit you can tune, firmware, classifier and wiring plans, all simulated while the hardware is built |
 | [qPCR pipeline](https://syed-rob.github.io/projects/qpcr-pipeline.html) | Turning raw lab spreadsheets into results you can trust, and the six checks behind that |
 | [Prosthetic hand](https://syed-rob.github.io/projects/prosthetic-hand.html) | Motor control for an affordable hand, with a finger you can tune |
 | [This website](https://syed-rob.github.io/projects/this-site.html) | How the site was directed, built and tested |
@@ -134,6 +134,12 @@ pip install -r tools/requirements.txt
 python tools/build_data.py ../eeg-bci ../qpcr-pipeline
 ```
 
+**The board page.** This reruns the EEG/ECG board's simulations and saves the results the charts draw. It needs `ngspice`.
+
+```bash
+python tools/build_board.py ../eeg-board
+```
+
 **C to WebAssembly.** This needs `clang` with the WebAssembly target and `wasm-ld`.
 
 ```bash
@@ -152,13 +158,14 @@ pytest
 node --test tests/*.test.js
 ```
 
-[GitHub Actions](https://github.com/syed-rob/syed-rob.github.io/actions) runs all 14 on every push.
+[GitHub Actions](https://github.com/syed-rob/syed-rob.github.io/actions) runs all 15 on every push.
 
 | What is tested | How |
 |---|---|
 | The decoder | The JavaScript version must agree with the Python original on all 15 trials |
 | The Fourier transform in C | Compared with one written out the slow way |
 | The notch filter | Must remove 60 Hz and keep 10 Hz |
+| The board's circuit | The formula behind the sliders must agree with the SPICE simulation |
 | The numbers on the page | Accuracy and the results chart must match the database |
 | The plate checks | A repaired plate must pass, and a contaminated one must be caught |
 | The pages | Every link, script and picture must lead somewhere |
@@ -186,6 +193,7 @@ AI writes code quickly. Knowing what to ask for, what to reject and how to prove
 
 - **EEG:** one volunteer from the open-access [PhysioNet EEG Motor Movement/Imagery Dataset](https://physionet.org/content/eegmmidb/1.0.0/) (Schalk et al. 2004).
 - **qPCR:** the plate is made up. There is no lab data in this repository.
+- **EEG/ECG board:** every trace and result is simulated. The hardware is still being built.
 - **Drawings:** the 3D brain, hand, DNA and robotic finger are illustrations or simplified models, not scans or measurements.
 
 ## Credits

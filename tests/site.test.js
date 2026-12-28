@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 global.window = {};
-for (const file of ['decoder', 'signal-wasm', 'plate']) require(`../data/${file}.js`);
+for (const file of ['decoder', 'signal-wasm', 'plate', 'board']) require(`../data/${file}.js`);
 const { predict } = require('../js/decoder-math.js');
 const FS = 256;
 
@@ -68,6 +68,15 @@ test('the notch filter removes 60 Hz and keeps 10 Hz', async () => {
 const pages = ['index.html', ...fs.readdirSync(path.join(root, 'projects')).map(f => 'projects/' + f)];
 const read = page => fs.readFileSync(path.join(root, page), 'utf8');
 const idsIn = page => [...read(page).matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
+
+test('the circuit formula on the board page agrees with the SPICE simulation', () => {
+  const { gain, notch } = require('../js/board-math.js'), { spice, results } = window.BOARD;
+  spice.hz.forEach((hz, i) => {
+    if (Math.abs(hz - notch()) > 6) assert.ok(Math.abs(gain(hz) / spice.gain[i] - 1) < 0.05, `${hz} Hz`);
+  });
+  assert.ok(Math.abs(gain(10) - results.instruments.gain_10hz_model) < 1);
+  assert.ok(Math.abs(gain(10, { vr1: 0 }) - 1036) < 15);          // the heart setting
+});
 
 test('every link, script and picture on every page leads somewhere', () => {
   assert.equal(pages.length, 6);

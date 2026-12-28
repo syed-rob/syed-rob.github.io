@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EEG board, by Syed Rob</title>
-<meta name="description" content="A low-cost EEG and ECG board: follow the signal from the scalp to a classifier, and try the filter.">
+<meta name="description" content="A low-cost EEG and ECG board, simulated from the skin to the classifier: tune the circuit, follow the signal and see the results.">
 <meta property="og:title" content="EEG board, by Syed Rob">
-<meta property="og:description" content="A low-cost EEG and ECG board: follow the signal from the scalp to a classifier, and try the filter.">
+<meta property="og:description" content="A low-cost EEG and ECG board, simulated from the skin to the classifier: tune the circuit, follow the signal and see the results.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://syed-rob.github.io/images/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../css/style.css?v=21d7f1ee">
+<link rel="stylesheet" href="../css/style.css?v=ba163a30">
 </head>
 <body class="project board">
 <a class="skip" href="#main">Skip to content</a>
@@ -42,33 +42,99 @@
     <div class="cover-text">
       <p><a class="back" href="../index.html#projects">All projects</a></p>
       <h1>Reading body signals on a low-cost board</h1>
-      <p class="lead">A brainwave at the scalp is a few millionths of a volt. This project gets it from skin to a decision in code.</p>
-      
+      <p class="lead">A brainwave at the scalp is a few millionths of a volt. I designed a circuit, firmware and software that take it from the skin to a decision. All of it runs in simulation today, and I'm building the hardware now.</p>
     </div>
     <p class="small cover-note"><span id="cover-says" data-calm="Eyes open." data-alpha="Eyes closed: the 10 Hz ridge rises.">Eyes open.</span> A drawing, not a recording. Tap to switch.</p>
-    <dl class="sheet"><div><dt>When</dt><dd>August 2026 to present</dd></div><div><dt>Signals</dt><dd>EEG (brain) and ECG (heart)</dd></div><div><dt>Status</dt><dd>Code and simulations work, hardware is being built</dd></div><div><dt>Built with</dt><dd>C/C++, Python, scikit-learn, Arduino, ESP32</dd></div></dl>
+    <dl class="sheet"><div><dt>Status</dt><dd>Coded and simulated. Hardware in progress.</dd></div><div><dt>Signals</dt><dd>EEG (brain) and ECG (heart)</dd></div><div><dt>Simulated result</dt><dd>90.3% right on open or closed eyes, for a simulated person it never trained on</dd></div><div><dt>Built with</dt><dd>C/C++, Python, SPICE, scikit-learn, Arduino, ESP32</dd></div></dl>
   </div>
 </section>
-<nav class="toc" aria-label="On this page"><div class="wrap"><a href="#chain">Signal chain</a><a href="#firmware">Firmware</a><a href="#spectrum-lab">Try the filter</a><a href="#classifier">Classifier</a></div></nav>
+<nav class="toc" aria-label="On this page"><div class="wrap"><a href="#status">Status</a><a href="#chain">Signal</a><a href="#circuit">Circuit</a><a href="#firmware">Firmware</a><a href="#classifier">Classifier</a><a href="#heart">Heart</a><a href="#spectrum-lab">Try the filter</a><a href="#build">The build</a></div></nav>
+
+<section class="part" id="status">
+  <div class="wrap">
+    <div class="intro"><h2>Everything but the hardware is running</h2><p>The whole design is tested in software first. Every result on this page is simulated. Real measurements will go next to them as I finish the board.</p></div>
+    <div class="columns">
+      <div><h3>Working in simulation</h3><ul class="ticks"><li>The circuit, in SPICE and as a math model</li><li>Firmware that compiles for the Arduino Uno and ESP32</li><li>A C library for filters and the Fourier transform</li><li>Live viewer, recorder and classifier in Python</li><li>Wiring plans for both breadboards</li></ul></div>
+      <div><h3>Next, on real hardware</h3><ul class="ticks todo"><li>Finish building the two breadboards</li><li>Check the signal with an oscilloscope</li><li>Measure the filters with a sound card</li><li>Record my own eyes-open and eyes-closed EEG, aiming for over 80%</li></ul></div>
+    </div>
+  </div>
+</section>
 
 <section class="part" id="chain">
   <div class="wrap">
-    <div class="intro"><h2>From skin to screen</h2><p>Pick a stage to see what it does to the signal.</p></div>
-    <div class="demo stepper"><div class="stages" role="group" aria-label="Stages of the signal chain"><button type="button" data-stage>Electrodes</button><button type="button" data-stage>Amplifier</button><button type="button" data-stage>60 Hz notch</button><button type="button" data-stage>Band-pass</button><button type="button" data-stage>Arduino</button><button type="button" data-stage>FFT in Python</button></div><canvas id="chain-canvas" role="img" aria-label="The signal at the chosen stage"></canvas><p id="stage-text" class="readout" aria-live="polite"></p></div>
-    <p class="small honest">A simulated signal, drawn to show the idea. It isn't a recording from the board.</p>
+    <div class="intro"><h2>From skin to screen</h2><p>This is one simulated brainwave, passed through a model of the real circuit. Pick a stage to see what it does.</p></div>
+    <div class="demo stepper"><div class="stages" role="group" aria-label="Stages of the signal chain"><button type="button" data-stage>Electrodes</button><button type="button" data-stage>Amplifier</button><button type="button" data-stage>High-pass and gain</button><button type="button" data-stage>60 Hz notch</button><button type="button" data-stage>Low-pass and Arduino</button><button type="button" data-stage>FFT in Python</button></div><canvas id="chain-canvas" role="img" aria-label="The simulated signal at the chosen stage"></canvas><p class="legend" id="chain-legend"><span><i class="key open"></i> eyes open</span><span><i class="key closed"></i> eyes closed</span></p><p id="stage-text" class="readout" aria-live="polite"></p></div>
+    <p class="small honest">Simulated. The eyes are closed in the first five stages.</p>
+  </div>
+</section>
+
+<section class="part" id="circuit">
+  <div class="wrap">
+    <div class="intro"><h2>Tune the circuit</h2><p>The board has to make a brainwave about 6,000 times bigger without doing the same to everything around it. Change two parts and see what happens to each frequency.</p></div>
+    <div class="demo tuner">
+      <div><canvas id="response-canvas" role="img" aria-label="How many times bigger the board makes each frequency, from 0.1 to 200 Hz"></canvas>
+      <p class="legend"><span><i class="key gold"></i> math model, live</span><span><i class="key ink"></i> SPICE, as designed</span></p></div>
+      <div class="grip-side">
+        <label><span>Gain trimmer: <span id="trimmer-value">48 kΩ</span></span><input type="range" id="trimmer" min="0" max="100" value="48"></label>
+        <label><span>Notch resistors: <span id="notch-value">27 kΩ</span></span><input type="range" id="notch-r" min="20" max="36" step="0.5" value="27"></label>
+        <div class="choices"><button type="button" class="button" aria-pressed="true" data-setting="48">Brain setting</button><button type="button" class="button quiet" aria-pressed="false" data-setting="0">Heart setting</button></div>
+        <p id="response-text" class="readout" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="columns">
+      <div><h3>Three methods, one answer</h3><p>I worked out the gain at 10 Hz with a math model, the SPICE circuit and a virtual sound-card sweep. They gave 5,969, 5,908 and 5,970, all within about 1% of each other. If one disagreed, I'd know there was a bug before touching a wire.</p></div>
+      <div><h3>Real parts, real compromises</h3><p>The ideal notch resistor is 26.7 kΩ, but 27 kΩ is easier to buy. That puts the notch at 58.9 Hz, so the software adds a second, exact one at 60.</p></div>
+    </div>
+    <div class="split even">
+      <div class="demo stepper"><h3>Cancelling the wall hum</h3><div class="stages" role="group" aria-label="Right-leg drive"><button type="button" data-drive>Drive off</button><button type="button" data-drive>Drive on</button></div><canvas id="hum-canvas" class="short" role="img" aria-label="Mains hum on the body in SPICE, with the right-leg drive off or on"></canvas><p id="hum-text" class="readout" aria-live="polite"></p></div>
+      <div class="columns one"><div><h3>The right-leg drive</h3><p>A body near house wiring picks up hum like an antenna. One extra electrode feeds the hum back upside down, so it cancels itself. Heart monitors use the same trick.</p></div>
+      <div><h3>Safe by design</h3><p>The amplifier runs on two 9 V batteries, and a 220 kΩ resistor in every electrode lead limits any fault current. It's a learning project, not a medical device.</p></div></div>
+    </div>
+    <h3>The schematic</h3>
+    <figure class="scroll plan"><img src="../images/board-schematic-front-end.webp?v=bd6ab0c1" width="1690" height="1038" alt="Schematic of the front end: an INA128 instrumentation amplifier, the right-leg drive and the first gain stage" loading="lazy"><figcaption>Front end: the INA128 amplifier, right-leg drive, high-pass filter and first gain stage.</figcaption></figure>
+    <figure class="scroll plan wide"><img src="../images/board-schematic-filters.webp?v=560a5270" width="3279" height="731" alt="Schematic of the twin-T notch, the 40 Hz low-pass, the adjustable gain stage and the connection to the Arduino" loading="lazy"><figcaption>Filters: the twin-T notch, 40 Hz low-pass, adjustable gain and the Arduino input.</figcaption></figure>
   </div>
 </section>
 
 <section class="part" id="firmware">
   <div class="wrap">
-    <div class="columns"><div><h2>Sampling on time</h2><p>The firmware is written to read the voltage at a steady pace and stream every value over serial to Python. If the pace wobbles, every frequency measured later is wrong.</p></div>
-    <div><h2>Trusting the numbers</h2><p>So far, everything runs on simulated signals. When the hardware is built, I'll check it against an oscilloscope and a sound card before trusting a recording.</p></div></div>
+    <div class="intro"><h2>A sample every 4 milliseconds</h2><p>If the timing wobbles, every frequency measured later is wrong. So on the Uno a hardware timer starts each reading by itself, no matter what else the chip is doing.</p></div>
+    <div class="packet" role="img" aria-label="A six-byte packet: two start bytes, a counter, two value bytes and a checksum"><span><b>A5</b>start</span><span><b>5A</b>start</span><span><b>17</b>counter</span><span><b>00</b>value</span><span><b>02</b>value</span><span><b>15</b>check</span></div>
+    <div class="columns three">
+      <div><h3>Nothing lost in silence</h3><p>Each reading travels in six bytes with a counter and a checksum. I damaged one packet out of 5,000 and removed three. The reader noticed all four.</p></div>
+      <div><h3>Two boards, one format</h3><p>The Uno version uses timer interrupts and a ring buffer in C++. The ESP32 version uses a high-priority task. Both send the same packets, so the Python doesn't care which is plugged in.</p></div>
+      <div><h3>Filters in C</h3><p>A small C library has the notch, high-pass and low-pass filters and the Fourier transform. Tests check it against NumPy and SciPy.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="classifier">
+  <div class="wrap">
+    <div class="intro"><h2>Eyes open or closed?</h2><p>Python cuts the signal into two-second windows and measures the brain rhythms in each. A scikit-learn classifier learns from one simulated person, then has to judge a different one.</p></div>
+    <div class="split even">
+      <div class="demo"><h3>Closed eyes, stronger alpha</h3><canvas id="classifier-canvas" class="medium" role="img" aria-label="Histogram of alpha strength: windows with closed eyes are stronger than windows with open eyes, with some overlap"></canvas><p class="legend"><span><i class="key open"></i> eyes open</span><span><i class="key closed"></i> eyes closed</span></p></div>
+      <div class="demo"><h3>90.3% right on a new simulated person</h3>
+        <table class="confusion"><thead><tr><td></td><th scope="col">Said open</th><th scope="col">Said closed</th></tr></thead><tbody><tr><th scope="row">Was open</th><td class="hit">482</td><td>48</td></tr><tr><th scope="row">Was closed</th><td>55</td><td class="hit">475</td></tr></tbody></table>
+        <p>That is 957 of 1,060 windows. Guessing would get half.</p></div>
+    </div>
+    <div class="columns">
+      <div><h3>Three models, similar scores</h3><p>In cross-validation, a support vector machine scored 89.2%, a random forest 89.0% and logistic regression 87.5%. When three different models agree, the signal is doing the work.</p></div>
+      <div><h3>Why I expect less from a real head</h3><p>The simulated person blinks, clenches their jaw and shifts the electrodes, but real brains are messier. Windows that overlap never land in both training and testing, so the score isn't inflated that way.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="heart">
+  <div class="wrap">
+    <div class="intro"><h2>The same board reads a heart</h2><p>Move the electrodes to the wrists and turn the gain down to about 1,000. The software finds each beat, marked in gold, and times the gaps.</p></div>
+    <div class="demo"><canvas id="heart-canvas" class="medium" role="img" aria-label="Eight seconds of simulated heartbeat with every beat marked"></canvas></div>
+    <table class="heart-table"><thead><tr><th scope="col">Simulated heart</th><th scope="col">Measured by the code</th></tr></thead><tbody><tr><td>60 beats per minute</td><td>60.5</td></tr><tr><td>72 beats per minute</td><td>71.8</td></tr><tr><td>95 beats per minute</td><td>94.3</td></tr></tbody></table>
   </div>
 </section>
 
 <section class="part" id="spectrum-lab">
   <div class="wrap">
-    <div class="intro"><h2>Find the rhythm under the hum</h2><p>When you close your eyes, a 10 Hz rhythm called alpha rises at the back of your head. A classifier can learn that jump, once the hum from the wall is out of the way.</p></div>
+    <div class="intro"><h2>Find the rhythm yourself</h2><p>When you close your eyes, a 10 Hz rhythm called alpha rises at the back of your head. Turn on the wall hum, then filter it out and watch the jump appear.</p></div>
     <div class="demo scope">
       <div class="controls" role="group" aria-label="Signal settings">
         <label><input type="checkbox" id="eyes-closed"> Close the eyes</label>
@@ -85,9 +151,14 @@
   </div>
 </section>
 
-<section class="part" id="classifier">
+<section class="part" id="build">
   <div class="wrap">
-    <div class="intro"><h2>Eyes open or closed?</h2><p>Python turns each stretch of signal into frequencies in real time. A scikit-learn classifier uses them to tell open eyes from closed ones. It has been tested on simulated signals so far.</p></div>
+    <div class="intro"><h2>What I'm building now</h2><p>Two breadboards, one Arduino and two 9 V batteries. The plan shows the exact hole for every part, and I'll test one stage at a time before any electrode touches skin.</p></div>
+    <div class="gallery"><figure class="shot"><img src="../images/board-breadboard-a.webp?v=7b4bd140" width="1146" height="1583" alt="Wiring plan of breadboard A with the INA128 and first TL072 chip" loading="lazy"><figcaption>Board A: power, the amplifier, right-leg drive and first gain stage.</figcaption></figure><figure class="shot"><img src="../images/board-breadboard-b.webp?v=64c82043" width="1166" height="1583" alt="Wiring plan of breadboard B with two TL072 chips and the gain trimmer" loading="lazy"><figcaption>Board B: the notch, low-pass, adjustable gain and the wires to the Arduino.</figcaption></figure></div>
+    <div class="columns">
+      <div><h3>A test that reads the wiring</h3><p>One test rebuilds the circuit hole by hole from these plans and compares every part and chip pin with the SPICE version. If a wire is in the wrong hole on paper, it fails.</p></div>
+      <div><h3>14 automated tests</h3><p>They also check the math model against SPICE, the C code against NumPy and SciPy, the serial link, the heart rate, and that the classifier beats 80% on a new simulated person.</p></div>
+    </div>
   </div>
 </section>
 
@@ -102,7 +173,8 @@
 <script src="../js/helpers.js?v=8f52c8d4"></script>
 <script src="../js/shapes.js?v=de4b3f6b"></script>
 <script src="../js/particles.js?v=8015db3b"></script>
-<script src="../js/signal-chain.js?v=dc47c265"></script>
+<script src="../js/board-math.js?v=98845f75"></script>
+<script src="../js/board-charts.js?v=ca4e6b7b"></script>
 <script src="../js/spectrum-demo.js?v=87a72aa2"></script>
 <script src="../js/page.js?v=477fedfd"></script>
 </body>

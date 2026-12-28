@@ -58,6 +58,21 @@ JavaScript makes a simulated signal and writes 512 numbers into the C program's 
 
 **Why C?** It is the language of the EEG board's firmware, and WebAssembly lets it run in a page.
 
+## The board page (`js/board-math.js`, `js/board-charts.js`)
+
+`tools/build_board.py` runs the EEG/ECG board's own simulations and saves the results in `data/board.js`.
+Nothing there is a measurement, because the hardware is still being built.
+
+**The sliders.** Each stage of the circuit has a formula for how much it amplifies each frequency. A resistor
+and a capacitor in a row, for example, block slow changes and pass fast ones. Multiplying every stage gives
+the gold curve. The white dots are SPICE, which solves the whole circuit from its parts list instead. A test
+checks that the two agree within 5% away from the notch.
+
+**Why is the notch at 58.9 Hz?** Its center is 1 / (2π × R × C). With 27 kΩ and 100 nF that is 58.9 Hz.
+
+**Why test on a second simulated person?** Overlapping windows from one recording look alike, so testing on
+the same person would flatter the score.
+
 ## 4. The plate (`python/check_plate.py`, `js/qpcr-demo.js`)
 
 `python/qpcr/qc.py` is copied unchanged from the qPCR pipeline. Pyodide is Python compiled to
@@ -107,7 +122,8 @@ The head maps show the CSP patterns: how strongly each mix shows up at each elec
 further the finger is from the target, and brakes harder the faster it moves. Too little braking and
 it overshoots. This is a simplified model made for the site, not the Robo Club team's code.
 
-**The signal chain (`js/signal-chain.js`).** A drawing made from sine waves, not a real recording.
+**The mouse (`js/research.js`).** Each paw follows a simple walking path, and the law of cosines places the
+knees and elbows between body and paw. It is a drawing, not lab data.
 
 ## 6. Tests (`tests/`, `.github/workflows/tests.yml`)
 
