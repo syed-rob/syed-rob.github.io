@@ -46,10 +46,10 @@
       
     </div>
     <p class="small cover-note">Tap for the next language.</p>
-    <dl class="sheet"><div><dt>When</dt><dd>December 2026</dd></div><div><dt>Built with</dt><dd>HTML, CSS, JavaScript, C, SQL, Python</dd></div><div><dt>Framework</dt><dd>None. Open the file and it works.</dd></div><div><dt>Made with</dt><dd>Claude Code, for building and testing</dd></div></dl>
+    <dl class="sheet"><div><dt>When</dt><dd>December 2026</dd></div><div><dt>Built with</dt><dd>HTML, CSS, JavaScript, C, SQL, Python</dd></div><div><dt>Framework</dt><dd>None. Open the file and it works.</dd></div><div><dt>Made with</dt><dd>Claude Code, directed and reviewed by me</dd></div></dl>
   </div>
 </section>
-<nav class="toc" aria-label="On this page"><div class="wrap"><a href="#parts">What runs where</a><a href="#choices">Choices</a><a href="#tests">Tests</a></div></nav>
+<nav class="toc" aria-label="On this page"><div class="wrap"><a href="#parts">What runs where</a><a href="#choices">Choices</a><a href="#claude-code">Built with Claude Code</a><a href="#tests">Tests</a></div></nav>
 
 <section class="part" id="parts">
   <div class="wrap">
@@ -70,9 +70,33 @@
   </div>
 </section>
 
+<section class="part" id="claude-code">
+  <div class="wrap">
+    <div class="intro"><h2>Directed by me, built with Claude Code</h2><p>I ran this like a small engineering project. I wrote the prompts, set the rules and reviewed every version. Claude Code wrote code to that direction, and automated tests decide whether it's right.</p></div>
+    <div class="columns runs">
+      <div><h3>Direct</h3><p>I decided what the site should show and how it should feel, then turned that into prompts, round after round.</p></div>
+      <div><h3>Set limits</h3><p>Real lab data was off limits, and the facts had to match my resume. Anything simulated is labeled.</p></div>
+      <div><h3>Review</h3><p>I looked at each version, asked for changes and cut what didn't earn its place. Nothing went live until I approved it.</p></div>
+      <div><h3>Verify</h3><p>13 automated tests run on every push. A demo has to match an independent answer, not just look right.</p></div>
+    </div>
+    <h3 class="subject">Three calls I made</h3>
+    <div class="columns three">
+      <div><h3>One page became six</h3><p>The first version put everything on a single page. I asked for clear sections and more detail, so each project now has its own page.</p></div>
+      <div><h3>Cut the second graphic</h3><p>A strip of scrolling brainwaves sat under the 3D brain. It worked, but the brain was strong enough alone, so I took it out.</p></div>
+      <div><h3>Keep the lab's data private</h3><p>The qPCR demo runs the pipeline's real checking code on a plate that is made up. Visitors see the engineering, not unpublished research.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="part" id="tests">
   <div class="wrap">
-    <div class="intro"><h2>Tested in two languages</h2><p>Python tests check the database and the plate checks. JavaScript tests check the decoder, and compare the C Fourier transform with one written out the slow way.</p></div>
+    <div class="intro"><h2>Tested in two languages</h2><p>GitHub runs all 13 tests every time the code changes. <a href="https://github.com/syed-rob/syed-rob.github.io/actions" target="_blank" rel="noopener">See the test runs</a></p></div>
+    <div class="columns three">
+      <div><h3>The decoder</h3><p>The JavaScript version must agree with the Python original on every one of the 15 trials.</p></div>
+      <div><h3>The signal code</h3><p>The C Fourier transform is compared with one written out the slow way, and the notch filter must remove 60 Hz and keep 10 Hz.</p></div>
+      <div><h3>The numbers</h3><p>The accuracy and the results chart must match the database. If a figure on the page drifts from the data, the test fails.</p></div>
+    </div>
+    <p><a class="button" href="https://github.com/syed-rob/syed-rob.github.io" target="_blank" rel="noopener">See the code and how to build it</a></p>
   </div>
 </section>
 

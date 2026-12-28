@@ -112,4 +112,4 @@ it overshoots. This is a simplified model made for the site, not the Robo Club t
 ## 6. Tests (`tests/`, `.github/workflows/tests.yml`)
 
 `pytest` checks the database and the Python. `node --test` checks the decoder, the C code and that
-every link between pages works. Once the project is on GitHub, both run on every push.
+every link between pages works. GitHub runs both on every push.
