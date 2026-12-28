@@ -74,7 +74,7 @@ test('every link, script and picture on every page leads somewhere', () => {
   for (const page of pages) {
     for (const [, link] of read(page).matchAll(/(?:src|href)="([^"]+)"/g)) {
       if (/^(https?|data):/.test(link)) continue;
-      const [file, id] = link.split('#');
+      const [address, id] = link.split('#'), file = address.split('?')[0];
       const target = file ? path.posix.join(path.posix.dirname(page), file) : page;
       assert.ok(fs.existsSync(path.join(root, target)), `${page} links to ${link}`);
       if (id) assert.ok(idsIn(target).includes(id), `${page} links to ${link}`);

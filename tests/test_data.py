@@ -9,8 +9,9 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "python"))
+sys.path[:0] = [str(ROOT / "python"), str(ROOT / "tools")]
 import check_plate  # noqa: E402
+import stamp  # noqa: E402
 
 
 def load_js(name):
@@ -78,3 +79,9 @@ def test_contaminated_blank_is_caught():
     wells[-1].update(ct=28.0, tm=80.0)
     flags = json.loads(check_plate.check(json.dumps(wells)))
     assert any(f["check"] == "controls" and f["level"] == "fail" for f in flags)
+
+
+def test_script_and_style_tags_are_up_to_date():
+    """If this fails, run python tools/stamp.py."""
+    for page in stamp.pages():
+        assert page.read_text() == stamp.stamp(page), page.name

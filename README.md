@@ -15,7 +15,7 @@
 
 I'm Syed Rob, a Carnegie Mellon sophomore working on brain signals, medical hardware and lab software.
 This site runs **JavaScript, SQL, C and Python in the browser**, with no framework, no server and no build step.
-I directed and reviewed the build with [Claude Code](#how-i-built-it-with-claude-code), and 13 automated tests check it on every push.
+I directed and reviewed the build with [Claude Code](#how-i-built-it-with-claude-code), and 14 automated tests check it on every push.
 
 **Contents:** [Demos](#try-the-demos) · [Pages](#whats-on-the-site) · [How it fits together](#how-it-fits-together) · [Run it](#run-it) · [Rebuild it](#rebuild-the-data-and-the-c-code) · [Tests](#tests) · [Claude Code](#how-i-built-it-with-claude-code) · [Data](#data-and-privacy)
 
@@ -140,7 +140,9 @@ python tools/build_data.py ../eeg-bci ../qpcr-pipeline
 sh wasm/build.sh
 ```
 
-**Publishing.** GitHub Pages serves the `main` branch as it is, so a push updates the live site.
+**Publishing.** After editing anything in `css/`, `js/` or `data/`, run `python tools/stamp.py`. It tags each
+script and style link with a fingerprint, so visitors never get an old file from their browser's saved copy.
+GitHub Pages serves the `main` branch as it is, so a push updates the live site.
 
 ## Tests
 
@@ -150,7 +152,7 @@ pytest
 node --test tests/*.test.js
 ```
 
-[GitHub Actions](https://github.com/syed-rob/syed-rob.github.io/actions) runs all 13 on every push.
+[GitHub Actions](https://github.com/syed-rob/syed-rob.github.io/actions) runs all 14 on every push.
 
 | What is tested | How |
 |---|---|
