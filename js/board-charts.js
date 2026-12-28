@@ -67,7 +67,7 @@
 
   whenNear($('chain-canvas'), async () => {
     await loadScript('data/board.js');
-    const { chain, spice, hum, classifier, heart } = window.BOARD;
+    const { chain, spice, hum, classifier, heart, stress } = window.BOARD;
 
     // -------------------------------------------- the signal, stage by stage ----
     const STAGES = [
@@ -168,6 +168,20 @@
       y: { from: 0, to: 120, ticks: [0, 40, 80, 120], label: 'Windows' },
       series: [{ xs: sides, ys: steps(open), color: OPEN, fill: true }, { xs: sides, ys: steps(closed), color: CLOSED, fill: true }],
       read: x => { const i = Math.min(open.length - 1, Math.max(0, Math.floor((x - edges[0]) / .1))); return `${open[i]} windows open, ${closed[i]} closed`; },
+    }));
+
+    // ------------------------------------------------------------- stress test ----
+    const rise = stress.alpha_rise.map(r => r.closed_over_open), score = stress.alpha_rise.map(r => r.mean_pct);
+    chart('stress-canvas', () => ({
+      x: { from: 1, to: 3.5, ticks: [1, 1.5, 2, 2.5, 3, 3.5], label: 'Times stronger alpha gets with eyes closed' },
+      y: { from: 40, to: 100, ticks: [40, 60, 80, 100], label: 'Percent right' },
+      mark(ctx, X, Y, box) {
+        ctx.setLineDash([6, 4]); ctx.strokeStyle = SOFT; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(box.left, Y(50)); ctx.lineTo(box.right, Y(50)); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = SOFT; ctx.textAlign = 'right'; ctx.fillText('guessing, 50%', box.right, Y(50) + 18);
+      },
+      series: [{ xs: rise, ys: score, color: GOLD, dots: 5, line: true }],
+      read: x => { const i = nearest(rise, x); return `${rise[i]} times: ${score[i]}% right`; },
     }));
 
     // ------------------------------------------------------------------- heart ----

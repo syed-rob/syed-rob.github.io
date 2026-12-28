@@ -63,7 +63,7 @@ I directed and reviewed the build with [Claude Code](#how-i-built-it-with-claude
 | [Prosthetic hand](https://syed-rob.github.io/projects/prosthetic-hand.html) | Motor control for an affordable hand, with a finger you can tune |
 | [This website](https://syed-rob.github.io/projects/this-site.html) | How the site was directed, built and tested |
 
-The projects have their own repositories: [EEG decoder](https://github.com/syed-rob/EEG-Motor-Imagery-Decoder-Interactive-BCI-Web-App) and [qPCR pipeline](https://github.com/syed-rob/qpcr-pipeline).
+The projects have their own repositories: [EEG decoder](https://github.com/syed-rob/EEG-Motor-Imagery-Decoder-Interactive-BCI-Web-App), [EEG/ECG board](https://github.com/syed-rob/eeg-ecg-board) and [qPCR pipeline](https://github.com/syed-rob/qpcr-pipeline).
 
 ## How it fits together
 
@@ -137,7 +137,10 @@ python tools/build_data.py ../eeg-bci ../qpcr-pipeline
 **The board page.** This reruns the EEG/ECG board's simulations and saves the results the charts draw. It needs `ngspice`.
 
 ```bash
-python tools/build_board.py ../eeg-board
+git clone https://github.com/syed-rob/eeg-ecg-board.git ../eeg-ecg-board
+pip install -r ../eeg-ecg-board/python/requirements.txt
+(cd ../eeg-ecg-board && python sim/run_all.py)
+python tools/build_board.py ../eeg-ecg-board
 ```
 
 **C to WebAssembly.** This needs `clang` with the WebAssembly target and `wasm-ld`.

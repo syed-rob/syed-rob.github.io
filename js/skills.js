@@ -21,7 +21,7 @@
       'Computer vision': [0, 0, 0, 0, 1, 0],
     },
     'Tools and hardware': {
-      'Testing (pytest)': [1, 1, 1, 0, 0, 1], 'Git, GitHub Actions': [1, 0, 1, 0, 0, 1],
+      'Testing (pytest)': [1, 1, 1, 0, 0, 1], 'Git, GitHub Actions': [1, 1, 1, 0, 0, 1],
       'Claude Code': [1, 0, 0, 0, 0, 1], 'Arduino, ESP32': [0, 1, 0, 0, 0, 0],
       'SPICE simulation': [0, 1, 0, 0, 0, 0],
       'Motor control': [0, 0, 0, 1, 0, 0], 'SolidWorks, 3D printing': [0, 0, 0, 0, 1, 0],

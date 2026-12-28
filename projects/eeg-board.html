@@ -31,7 +31,7 @@
       <a href="../index.html#clubs">Clubs</a>
       <a href="../index.html#contact">Contact</a>
     </nav>
-    <a class="button small" href="../Syed-Rob-Resume.pdf?v=73019ec8" target="_blank" rel="noopener">Resume</a>
+    <a class="button small" href="../Syed-Rob-Resume.pdf?v=8ab29891" target="_blank" rel="noopener">Resume</a>
   </div>
 </header>
 
@@ -43,6 +43,8 @@
       <p><a class="back" href="../index.html#projects">All projects</a></p>
       <h1>Reading body signals on a low-cost board</h1>
       <p class="lead">A brainwave at the scalp is a few millionths of a volt. I designed a circuit, firmware and software that take it from the skin to a decision. All of it runs in simulation today, and I'm building the hardware now.</p>
+      <p class="actions"><a class="button" href="#circuit">Tune the circuit</a><a class="button quiet" href="https://github.com/syed-rob/eeg-ecg-board" target="_blank" rel="noopener">See the code</a></p>
+    
     </div>
     <p class="small cover-note"><span id="cover-says" data-calm="Eyes open." data-alpha="Eyes closed: the 10 Hz ridge rises.">Eyes open.</span> A drawing, not a recording. Tap to switch.</p>
     <dl class="sheet"><div><dt>Status</dt><dd>Coded and simulated. Hardware in progress.</dd></div><div><dt>Signals</dt><dd>EEG (brain) and ECG (heart)</dd></div><div><dt>Simulated result</dt><dd>90.3% right on open or closed eyes, for a simulated person it never trained on</dd></div><div><dt>Built with</dt><dd>C/C++, Python, SPICE, scikit-learn, Arduino, ESP32</dd></div></dl>
@@ -103,7 +105,7 @@
     <div class="columns three">
       <div><h3>Nothing lost in silence</h3><p>Each reading travels in six bytes with a counter and a checksum. I damaged one packet out of 5,000 and removed three. The reader noticed all four.</p></div>
       <div><h3>Two boards, one format</h3><p>The Uno version uses timer interrupts and a ring buffer in C++. The ESP32 version uses a high-priority task. Both send the same packets, so the Python doesn't care which is plugged in.</p></div>
-      <div><h3>Filters in C</h3><p>A small C library has the notch, high-pass and low-pass filters and the Fourier transform. Tests check it against NumPy and SciPy.</p></div>
+      <div><h3>Filters in C</h3><p>A small C library has the notch, high-pass and low-pass filters and the Fourier transform. Tests check it against NumPy and SciPy. For now the filtering runs in Python, so the library isn't in the firmware yet.</p></div>
     </div>
   </div>
 </section>
@@ -119,7 +121,12 @@
     </div>
     <div class="columns">
       <div><h3>Three models, similar scores</h3><p>In cross-validation, a support vector machine scored 89.2%, a random forest 89.0% and logistic regression 87.5%. When three different models agree, the signal is doing the work.</p></div>
-      <div><h3>Why I expect less from a real head</h3><p>The simulated person blinks, clenches their jaw and shifts the electrodes, but real brains are messier. Windows that overlap never land in both training and testing, so the score isn't inflated that way.</p></div>
+      <div><h3>No help from overlap</h3><p>Neighboring windows share samples, so they look alike. Windows from the same recording block never land in both training and testing, so the score isn't inflated that way.</p></div>
+    </div>
+    <div class="split even">
+      <div class="demo"><h3>How strong does alpha have to be?</h3><canvas id="stress-canvas" class="medium" role="img" aria-label="Accuracy rises from 52% when alpha doesn't change to 94% when it grows 3.5 times"></canvas></div>
+      <div class="columns one"><div><h3>Then I tried to break it</h3><p>On 20 more simulated people, the classifier averaged 90.0%, from 86.8% to 92.3%. Then I made the alpha rhythm rise less when the eyes close. If it only doubles, accuracy falls to about 80%.</p></div>
+      <div><h3>What that means for a real head</h3><p>Real people differ in exactly this way, and real recordings are messier. How much my own alpha rises will decide how well the finished board works.</p></div></div>
     </div>
   </div>
 </section>
@@ -157,7 +164,7 @@
     <div class="gallery"><figure class="shot"><img src="../images/board-breadboard-a.webp?v=7b4bd140" width="1146" height="1583" alt="Wiring plan of breadboard A with the INA128 and first TL072 chip" loading="lazy"><figcaption>Board A: power, the amplifier, right-leg drive and first gain stage.</figcaption></figure><figure class="shot"><img src="../images/board-breadboard-b.webp?v=64c82043" width="1166" height="1583" alt="Wiring plan of breadboard B with two TL072 chips and the gain trimmer" loading="lazy"><figcaption>Board B: the notch, low-pass, adjustable gain and the wires to the Arduino.</figcaption></figure></div>
     <div class="columns">
       <div><h3>A test that reads the wiring</h3><p>One test rebuilds the circuit hole by hole from these plans and compares every part and chip pin with the SPICE version. If a wire is in the wrong hole on paper, it fails.</p></div>
-      <div><h3>14 automated tests</h3><p>They also check the math model against SPICE, the C code against NumPy and SciPy, the serial link, the heart rate, and that the classifier beats 80% on a new simulated person.</p></div>
+      <div><h3>14 automated tests</h3><p>They also check the math model against SPICE, the C code against NumPy and SciPy, the serial link, the heart rate, and that the classifier beats 80% on a new simulated person. GitHub runs them on every push and compiles the firmware for both chips. <a href="https://github.com/syed-rob/eeg-ecg-board" target="_blank" rel="noopener">Open the repository</a></p></div>
     </div>
   </div>
 </section>
@@ -174,7 +181,7 @@
 <script src="../js/shapes.js?v=de4b3f6b"></script>
 <script src="../js/particles.js?v=8015db3b"></script>
 <script src="../js/board-math.js?v=98845f75"></script>
-<script src="../js/board-charts.js?v=ca4e6b7b"></script>
+<script src="../js/board-charts.js?v=2467ab2f"></script>
 <script src="../js/spectrum-demo.js?v=87a72aa2"></script>
 <script src="../js/page.js?v=477fedfd"></script>
 </body>

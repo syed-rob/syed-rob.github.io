@@ -1,8 +1,8 @@
-// Two drawings for the research section: a mouse with tracked joints, and a turning 3D part.
+// Two drawings for the research section: a mouse with tracked body points, and a turning 3D part.
 (() => {
   const { $, animate, reducedMotion } = Site;
 
-  // A walking mouse with its joints marked, the way pose estimation marks them.
+  // A walking mouse with the points a tracking model follows: nose, ears, body center and tail.
   const body = new Path2D('M-92 22C-98-40-40-68 5-57C40-49 60-36 84-30C112-26 134 2 146 17C150 25 138 31 126 31C104 36 86 38 66 41C30 55-30 58-62 51C-82 46-92 36-92 22Z');
   animate($('art-pose'), (ctx, w, h, time) => {
     const t = reducedMotion ? .35 : time * .9, u = Math.min(h / 300, w / 400), stride = 24, ground = 84;
@@ -42,13 +42,16 @@
     ctx.fillStyle = '#270a27'; ctx.beginPath(); ctx.arc(116, -4, 4.5, 0, 7); ctx.fill();
     for (const end of [[158, 34], [152, 42], [140, 46]]) line([[132, 22], end], 'rgba(237,241,255,.5)', 1.2);
     // The tracked points.
-    const skeleton = [[146, 18], [82, -37], [58, 14], [2, -14], [-50, 20], tail[0]];
-    const tailTip = [tail[3]];
-    for (const part of [skeleton, ...front]) line(part, 'rgba(255,200,107,.75)', 2);
-    for (const [x, y] of [...skeleton, ...front.flat(), ...back.flatMap(leg => leg.slice(1)), ...tailTip]) {
-      ctx.fillStyle = '#ffc86b'; ctx.beginPath(); ctx.arc(x, y, 4.6, 0, 7); ctx.fill();
-      ctx.strokeStyle = '#270a27'; ctx.lineWidth = 1.5; ctx.stroke();
-    }
+    // The tail's middle lies halfway along its curve.
+    const tailMiddle = [0, 1].map(i => (tail[0][i] + 3 * tail[1][i] + 3 * tail[2][i] + tail[3][i]) / 8);
+    const points = [[146, 18], [82, -37], [0, -2], tail[0], tailMiddle, tail[3]];
+    line(points, 'rgba(255,200,107,.7)', 2);
+    points.forEach(([x, y], i) => {
+      const pulse = 11 + 2 * Math.sin(t * 6 - i);
+      ctx.strokeStyle = 'rgba(255,200,107,.6)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, pulse, 0, 7); ctx.stroke();
+      ctx.fillStyle = '#ffc86b'; ctx.beginPath(); ctx.arc(x, y, 5.5, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#270a27'; ctx.stroke();
+    });
     ctx.restore();
   });
 

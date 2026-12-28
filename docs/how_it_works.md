@@ -123,7 +123,8 @@ further the finger is from the target, and brakes harder the faster it moves. To
 it overshoots. This is a simplified model made for the site, not the Robo Club team's code.
 
 **The mouse (`js/research.js`).** Each paw follows a simple walking path, and the law of cosines places the
-knees and elbows between body and paw. It is a drawing, not lab data.
+knees and elbows between body and paw. The gold dots are
+the kind of points a tracking model follows: nose, ear, body center and tail. It is a drawing, not lab data.
 
 ## 6. Tests (`tests/`, `.github/workflows/tests.yml`)
 
