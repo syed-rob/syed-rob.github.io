@@ -48,17 +48,16 @@ nav a:hover, nav a.on { color: var(--text); }
 nav a.on { text-decoration: underline; text-decoration-color: var(--cyan); text-decoration-thickness: 2px; text-underline-offset: 8px; }
 
 /* hero */
-.hero { position: relative; min-height: calc(100svh - 64px); display: grid; grid-template-rows: 1fr auto; overflow: hidden; background: radial-gradient(60% 80% at 72% 48%, #1a1450, transparent), var(--ink); }
+.hero { position: relative; min-height: calc(100svh - 64px); display: grid; overflow: hidden; background: radial-gradient(60% 80% at 72% 48%, #1a1450, transparent), var(--ink); }
 .cloud { position: absolute; inset: 0; height: 100%; cursor: grab; touch-action: pan-y; }
 .cloud:active { cursor: grabbing; }
+.hero .cloud { pointer-events: none; }   /* the brain moves on its own */
 .hero-text { position: relative; align-self: center; display: grid; gap: 28px; padding-block: 48px 24px; pointer-events: none; }
 .hero-text a { pointer-events: auto; }
 .hero-text .lead { max-width: clamp(20rem, 38vw, 30rem); }
 .hero h1 { font-size: clamp(4.6rem, 8.7vw, 8.1rem); white-space: nowrap; }
 .hero h1 span { display: inline-block; }
 .hero-text .quiet { background: var(--ink); }
-.hero-note { position: relative; padding-block: 0 24px; color: var(--muted); pointer-events: none; }
-.hero-note span { color: var(--text); font-weight: 600; }
 
 /* bands */
 .band { padding-block: clamp(72px, 10vw, 128px); }
@@ -369,8 +368,7 @@ code { font: .92em var(--mono); }
   .hero { min-height: 0; background: radial-gradient(90% 40% at 50% 74%, #1a1450, transparent), var(--ink); }
   .cloud { position: static; height: 400px; }
   .hero { grid-template-rows: auto; }
-  .hero .cloud { order: 2; } .hero-note { order: 3; }
-  .hero-text { padding-top: 40px; }
+  .hero .cloud { order: 2; }   .hero-text { padding-top: 40px; }
   .cover { display: flex; flex-direction: column; }
   .cover .wrap { min-height: 0; }
   .cover .cloud { height: 340px; }
