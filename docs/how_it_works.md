@@ -122,6 +122,9 @@ The head maps show the CSP patterns: how strongly each mix shows up at each elec
 further the finger is from the target, and brakes harder the faster it moves. Too little braking and
 it overshoots. This is a simplified model made for the site, not the Robo Club team's code.
 
+**The mouse (`js/research.js`).** Each paw follows a simple walking path, and the law of cosines places the
+knees and elbows between body and paw. It is a drawing, not lab data.
+
 ## 6. Tests (`tests/`, `.github/workflows/tests.yml`)
 
 `pytest` checks the database and the Python. `node --test` checks the decoder, the C code and that
