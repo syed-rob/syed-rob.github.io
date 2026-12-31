@@ -170,6 +170,7 @@ node --test tests/*.test.js
 | The notch filter | Must remove 60 Hz and keep 10 Hz |
 | The board's circuit | The formula behind the sliders must agree with the SPICE simulation |
 | The numbers on the page | Accuracy and the results chart must match the database |
+| The copies inside the page | The database and C code the page carries must match the original files |
 | The plate checks | A repaired plate must pass, and a contaminated one must be caught |
 | The pages | Every link, script and picture must lead somewhere |
 

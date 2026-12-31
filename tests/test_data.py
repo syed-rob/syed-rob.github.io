@@ -33,8 +33,18 @@ def test_database_has_every_trial(db):
     assert per_person == [(45,)] * 20
 
 
-def test_page_and_file_hold_the_same_database():
+def test_copies_inside_the_page_match_their_files():
+    """The page carries its own copy of the database and the C code, so it works from a folder.
+
+    If the C part fails, run sh wasm/build.sh.
+    """
     assert base64.b64decode(load_js("database.js")) == (ROOT / "data" / "predictions.sqlite").read_bytes()
+
+    text = (ROOT / "data" / "signal-wasm.js").read_text()
+    copies = {name: json.loads(value) for name, value
+              in re.findall(r"^window\.(\w+) = (.+);$", text, re.MULTILINE)}
+    assert base64.b64decode(copies["SIGNAL_WASM"]) == (ROOT / "wasm" / "signal.wasm").read_bytes()
+    assert copies["SIGNAL_SOURCE"] == (ROOT / "wasm" / "signal.c").read_text()
 
 
 def test_average_accuracy_is_what_the_page_says(db):
